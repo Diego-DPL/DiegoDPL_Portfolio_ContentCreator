@@ -54,6 +54,15 @@ export const en = {
       credits: ['Idea and script', 'Shoot', 'Edit and colour', 'Vertical 9:16'],
       alt: 'A runner in a blue shirt runs through a stone archway in a street in central Murcia',
     },
+    proteina: {
+      title: 'Protein',
+      kind: 'Commercial',
+      subtitle: 'MasMusculo',
+      summary:
+        'Twenty-seven seconds, vertical. Protein as part of the post-run routine: kit in the washing machine, shake on the table, and wait.',
+      credits: ['Idea and script', 'Shoot', 'Edit and colour', 'Vertical 9:16'],
+      alt: 'Diego seen from inside the washing machine drum, taking out his running kit',
+    },
     fisioclinic: {
       title: 'Christmas lunch',
       kind: 'Event',

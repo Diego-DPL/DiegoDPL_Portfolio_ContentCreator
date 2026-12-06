@@ -11,6 +11,7 @@ import bajaElViento from '~/assets/media/baja-el-viento.jpg';
 // Fotogramas de portada de las piezas de vídeo (ver `films` más abajo)
 import filmMiCamino from '~/assets/media/film-mi-camino.jpg';
 import filmGeles from '~/assets/media/film-geles.jpg';
+import filmProteina from '~/assets/media/film-proteina.jpg';
 import filmFisioclinic from '~/assets/media/film-fisioclinic.jpg';
 
 /**
@@ -239,6 +240,23 @@ export const films: Film[] = [
     alt: 'Un corredor con camiseta azul cruza corriendo un arco de piedra en una calle del centro de Murcia',
     src: '/video/geles.mp4',
     loop: '/video/geles-loop.mp4',
+  },
+  {
+    slug: 'proteina',
+    title: 'Proteína',
+    kind: 'Anuncio',
+    subtitle: 'MasMusculo',
+    summary:
+      'Veintisiete segundos en vertical. La proteína metida en la rutina de después de entrenar: la ropa a la lavadora, el batido y a esperar.',
+    credits: ['Idea y guion', 'Rodaje', 'Edición y color', 'Vertical 9:16'],
+    duration: '0:27',
+    seconds: 27,
+    date: '2026-11-15',
+    ratio: '9 / 16',
+    poster: filmProteina,
+    alt: 'Diego visto desde dentro del tambor de la lavadora, sacando la ropa de entrenar',
+    src: '/video/proteina.mp4',
+    loop: '/video/proteina-loop.mp4',
   },
   {
     slug: 'fisioclinic',

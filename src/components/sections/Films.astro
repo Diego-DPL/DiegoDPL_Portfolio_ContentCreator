@@ -112,7 +112,7 @@ const items = films.map((f) => {
                   i === 0
                     ? '(min-width: 1000px) 62vw, 100vw'
                     : f.ratio === '9 / 16'
-                      ? '(min-width: 1000px) 26vw, 100vw'
+                      ? '(min-width: 1000px) 22vw, 100vw'
                       : '(min-width: 1000px) 48vw, 100vw'
                 }
                 quality={64}
@@ -327,11 +327,10 @@ const items = films.map((f) => {
     .film:first-child .film__media { grid-column: 1 / span 8; }
     .film:first-child .film__body { grid-column: 9 / -1; padding-bottom: 0.25rem; }
 
-    /* Las siguientes: la vertical estrecha, la apaisada ancha */
-    .film:not(:first-child)[data-ratio='9/16'] { grid-column: span 4; }
+    /* Las siguientes, en una fila: dos verticales y una apaisada */
+    .film:not(:first-child)[data-ratio='9/16'] { grid-column: span 3; }
     .film:not(:first-child)[data-ratio='16/9'],
-    .film:not(:first-child)[data-ratio='3/2'] { grid-column: span 7; }
-    .film:not(:first-child):nth-child(odd) { grid-column-end: -1; }
+    .film:not(:first-child)[data-ratio='3/2'] { grid-column: span 6; }
     .film[data-ratio='9/16'] .film__media { max-width: none; }
   }
 

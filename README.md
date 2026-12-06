@@ -74,7 +74,7 @@ vídeo: el marco se adapta a ella, no recorta.
   la pieza es parte del trabajo.
 - El bucle no se descarga hasta que la tarjeta se acerca a pantalla, y la
   pieza entera sólo al pulsar. La portada pesa lo que una foto.
-- Las tres piezas actuales suman ~63 MB en `public/video/`. Si algún día hay
+- Las cuatro piezas actuales suman ~75 MB en `public/video/`. Si algún día hay
   diez, conviene sacarlas del repositorio (Vercel Blob o similar) y dejar en
   `src` y `loop` la URL completa.
 - Salen también en `/media-kit` y en `/en/`, y cada una lleva su ficha
@@ -180,8 +180,8 @@ Si vuelves a poner el retrato del hero, quedará encima del sol: mueve el sol
 
 Lo que falta para presentar la web a Awwwards depende de material propio:
 
-- [x] **Vídeo en «Trabajo».** Hecho (dic. 2026): Mi Camino EP 01, el anuncio
-      de geles de MasMusculo y la comida de Navidad de FisioClinic.
+- [x] **Vídeo en «Trabajo».** Hecho (dic. 2026): Mi Camino EP 01, los dos
+      anuncios de MasMusculo (geles y proteína) y la comida de Navidad de FisioClinic.
 - [ ] **Vídeo del desierto.** Sigue faltando el loop corto (5-10 s, sin
       sonido) de una figura pequeña corriendo en un paisaje árido, para la
       sección fija «El desierto» en lugar de la foto.
