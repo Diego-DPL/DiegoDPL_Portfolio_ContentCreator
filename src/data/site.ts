@@ -12,7 +12,15 @@ import bajaElViento from '~/assets/media/baja-el-viento.jpg';
 import filmMiCamino from '~/assets/media/film-mi-camino.jpg';
 import filmGeles from '~/assets/media/film-geles.jpg';
 import filmProteina from '~/assets/media/film-proteina.jpg';
-import filmFisioclinic from '~/assets/media/film-fisioclinic.jpg';
+import miCamino1 from '~/assets/media/film-mi-camino-1.jpg';
+import miCamino2 from '~/assets/media/film-mi-camino-2.jpg';
+import miCamino3 from '~/assets/media/film-mi-camino-3.jpg';
+import geles1 from '~/assets/media/film-geles-1.jpg';
+import geles2 from '~/assets/media/film-geles-2.jpg';
+import geles3 from '~/assets/media/film-geles-3.jpg';
+import proteina1 from '~/assets/media/film-proteina-1.jpg';
+import proteina2 from '~/assets/media/film-proteina-2.jpg';
+import proteina3 from '~/assets/media/film-proteina-3.jpg';
 
 /**
  * FUENTE ÚNICA DE VERDAD
@@ -24,7 +32,7 @@ import filmFisioclinic from '~/assets/media/film-fisioclinic.jpg';
 export const site = {
   name: 'Diego DPL',
   handle: '@diegodpl',
-  role: 'Creador de contenido',
+  role: 'Director y creador',
   domain: 'diegodpl.com',
   url: 'https://diegodpl.com',
   email: 'info@diegodpl.com',
@@ -36,7 +44,7 @@ export const site = {
     'Diego DPL dirige, rueda y edita piezas de deporte y marca con una mirada documental. Running, viajes y lifestyle, desde Murcia.',
   tagline: 'El camino se hace levantando polvo.',
   /** Título de la portada en Google: qué haces y dónde, no sólo el nombre */
-  homeTitle: 'Diego DPL — Creador de contenido de running y viajes en Murcia',
+  homeTitle: 'Diego DPL — Director y creador · Piezas de deporte y marca',
   /**
    * Código de Google Search Console. Sólo hace falta si verificas por
    * etiqueta HTML; si verificas por DNS (recomendado) déjalo vacío.
@@ -191,6 +199,18 @@ export type Film = {
   src: string;
   /** Unos segundos mudos que se mueven en la tarjeta. En public/video/. */
   loop: string;
+
+  /* — Para la página propia de la pieza (/trabajo/<slug>) — */
+  /** Título de la página en Google. Qué es y para quién, en una línea. */
+  seoTitle: string;
+  /** Para quién se hizo. 'Proyecto propio' si no hay cliente. */
+  client: string;
+  /** Cómo se entrega: 'Horizontal 3:2', 'Vertical 9:16'… */
+  format: string;
+  /** El texto largo: de dónde sale la pieza y cómo se hizo. Un párrafo por entrada. */
+  story: string[];
+  /** Tres fotogramas sueltos, en src/assets/media/. */
+  stills: { src: ImageMetadata; alt: string }[];
 };
 
 /**
@@ -204,8 +224,19 @@ export type Film = {
  *   src/assets/media/film-<slug>.jpg   la portada
  *
  * En el README («Poner un vídeo») están las órdenes de ffmpeg para sacarlos.
+ * Cada pieza tiene además su página propia en /trabajo/<slug>.
  * Los textos en inglés van en `films` de en.ts, por `slug`.
  */
+/**
+ * La nota que acompaña a los dos anuncios en la fila de abajo: dos piezas
+ * para la misma marca dicen más juntas que por separado.
+ */
+export const filmsNote = {
+  kicker: 'MasMusculo · Nutrición deportiva',
+  title: ['Dos anuncios,', 'una marca.'],
+  body: 'Dos piezas verticales para la misma marca, con una semana de diferencia. De la idea al máster.',
+} as const;
+
 export const films: Film[] = [
   {
     slug: 'mi-camino',
@@ -223,6 +254,19 @@ export const films: Film[] = [
     alt: 'Un corredor diminuto se acerca por un camino de tierra bajo un árbol grande, a pleno sol',
     src: '/video/mi-camino.mp4',
     loop: '/video/mi-camino-loop.mp4',
+    seoTitle: 'Mi Camino, EP 01 · El principio — serie documental de running',
+    client: 'Proyecto propio',
+    format: 'Horizontal 3:2',
+    story: [
+      'Mi Camino es la serie en la que documento la preparación hasta Londres 2027. No es un diario de entrenamientos: es el intento de contestar, capítulo a capítulo, a la pregunta que abre este primero — por qué hago esto.',
+      'El principio empieza donde empieza cualquier día: la persiana, el baño, el coche. Después, delante del micro, lo que cuesta más decir que correr: que llevo mucho tiempo buscando que me acepten, y que un objetivo así obliga a correr solo, a cambiar y a renunciar a cosas. Es también el camino que quiero hacer por dentro: aceptarme, entenderme y, sobre todo, respetarme.',
+      'Lo he dirigido, rodado y montado yo. Cámara en trípode para las rutinas, dron para la escala y una entrevista a una sola luz. El capítulo termina sin respuesta a propósito: es lo que quiero descubrir al final.',
+    ],
+    stills: [
+      { src: miCamino1, alt: 'Silueta de Diego levantando la persiana de su habitación al amanecer' },
+      { src: miCamino2, alt: 'Diego delante del espejo del baño, preparándose antes de salir' },
+      { src: miCamino3, alt: 'Diego conduciendo, de perfil, con la luz de la mañana entrando por la ventanilla' },
+    ],
   },
   {
     slug: 'geles',
@@ -240,6 +284,19 @@ export const films: Film[] = [
     alt: 'Un corredor con camiseta azul cruza corriendo un arco de piedra en una calle del centro de Murcia',
     src: '/video/geles.mp4',
     loop: '/video/geles-loop.mp4',
+    seoTitle: 'Anuncio de geles energéticos para MasMusculo — vídeo vertical de running',
+    client: 'MasMusculo',
+    format: 'Vertical 9:16',
+    story: [
+      'Un gel energético no se entiende en una mesa de producto: se entiende en el kilómetro en el que hace falta. La idea era tan simple como eso. El anuncio es una tirada por el centro de Murcia — semáforo, arco de piedra, el río — y el gel aparece cuando tocaría tomarlo de verdad.',
+      'Abre con el gel entrando en el cinturón y cierra con el gesto de tomarlo sin parar del todo. Entre medias, planos cortos y movimiento real: nada de posar con el producto mirando a cámara.',
+      'Idea, rodaje, edición y color son míos. Rodado en una mañana y pensado desde el principio para vertical, que es donde se iba a ver.',
+    ],
+    stills: [
+      { src: geles1, alt: 'Primer plano de unas manos guardando un gel energético en el cinturón de correr' },
+      { src: geles2, alt: 'Corredor con camiseta azul pasando bajo un puente de piedra en un paseo junto al río' },
+      { src: geles3, alt: 'Corredor con gorra tomándose un gel energético a mitad de la tirada' },
+    ],
   },
   {
     slug: 'proteina',
@@ -257,23 +314,19 @@ export const films: Film[] = [
     alt: 'Diego visto desde dentro del tambor de la lavadora, sacando la ropa de entrenar',
     src: '/video/proteina.mp4',
     loop: '/video/proteina-loop.mp4',
-  },
-  {
-    slug: 'fisioclinic',
-    title: 'Comida de Navidad',
-    kind: 'Evento',
-    subtitle: 'FisioClinic',
-    summary:
-      'La comida de Navidad de una clínica contada en un minuto: del coche a la mesa y de la mesa a la pista.',
-    credits: ['Cobertura de evento', 'Cámara en mano', 'Edición y color'],
-    duration: '1:04',
-    seconds: 64,
-    date: '2026-11-29',
-    ratio: '16 / 9',
-    poster: filmFisioclinic,
-    alt: 'Una mano sostiene una foto instantánea del equipo delante del comedor donde se celebra la comida',
-    src: '/video/fisioclinic.mp4',
-    loop: '/video/fisioclinic-loop.mp4',
+    seoTitle: 'Anuncio de proteína para MasMusculo — vídeo vertical para redes',
+    client: 'MasMusculo',
+    format: 'Vertical 9:16',
+    story: [
+      'La proteína no se toma en el gimnasio de los anuncios: se toma en casa, sudado, mientras gira la lavadora. Esa es la pieza. Llegas de entrenar, la ropa va al tambor, y el rato que tarda el lavado es el del batido.',
+      'Está rodada en casa, con luz natural y un solo plano fijo en la mesa que deja la bolsa siempre a la vista sin señalarla. El cierre es el plano desde dentro de la lavadora: la rutina vuelve a empezar.',
+      'Idea, rodaje, edición y color son míos. Es la primera de las dos piezas que he hecho para MasMusculo; la segunda es la de los geles.',
+    ],
+    stills: [
+      { src: proteina1, alt: 'Una lavadora en marcha con la ropa de entrenar dentro' },
+      { src: proteina2, alt: 'Diego sentado a la mesa echando proteína en una taza, con la bolsa de MasMusculo al lado' },
+      { src: proteina3, alt: 'Diego bebiendo el batido mientras mira el móvil, con la bolsa de proteína en la mesa' },
+    ],
   },
 ];
 
@@ -500,9 +553,8 @@ export const faqs = [
  * único cambio que hace falta, la marquesina sale sola en dos sitios.
  */
 export const brands = [
-  // Trabajos que se pueden nombrar (autorizados por las dos marcas)
+  // Trabajos que se pueden nombrar (autorizado por la marca)
   'MasMusculo',
-  'FisioClinic',
   'Dirección creativa',
   'Rodaje en exteriores',
   'Edición y color',

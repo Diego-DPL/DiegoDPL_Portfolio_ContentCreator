@@ -17,7 +17,7 @@
  *   'plain'  sin cabecera propia, para meterla dentro de otra sección
  */
 import { Image } from 'astro:assets';
-import { films } from '~/data/site';
+import { films, filmsNote } from '~/data/site';
 import { en } from '~/data/en';
 
 interface Props {
@@ -39,6 +39,7 @@ const t =
         featured: 'Latest',
         more: 'And frame by frame',
         recent: 'Recent work',
+        sheet: 'About this piece',
       }
     : {
         chapter: 'Lo rodado',
@@ -50,7 +51,10 @@ const t =
         featured: 'Lo último',
         more: 'Y fotograma a fotograma',
         recent: 'Lo último que he rodado',
+        sheet: 'Cómo se hizo',
       };
+
+const note = lang === 'en' ? en.filmsNote : filmsNote;
 
 const items = films.map((f) => {
   const tr = lang === 'en' ? en.films[f.slug as keyof typeof en.films] : null;
@@ -151,10 +155,23 @@ const items = films.map((f) => {
               <ul class="film__credits">
                 {f.credits.map((c) => <li>{c}</li>)}
               </ul>
+              {/* La ficha larga sólo existe en español */}
+              {lang === 'es' && (
+                <a class="film__more kicker" href={`/trabajo/${f.slug}/`}>
+                  {t.sheet} <span aria-hidden="true">→</span>
+                  <span class="sr-only"> — {f.title}, {f.subtitle}</span>
+                </a>
+              )}
             </div>
           </li>
         ))
       }
+      {/* Va en el DOM al final, pero en escritorio ocupa la izquierda de la fila */}
+      <li class="films__note" data-reveal>
+        <p class="kicker films__note-kicker">{note.kicker}</p>
+        <p class="films__note-title display">{note.title[0]}<br /><em>{note.title[1]}</em></p>
+        <p class="films__note-body">{note.body}</p>
+      </li>
     </ul>
 
     {variant === 'full' && <p class="kicker films__more" data-reveal><span aria-hidden="true">↓</span> {t.more}</p>}
@@ -304,6 +321,26 @@ const items = films.map((f) => {
     color: var(--fg-muted);
   }
 
+  .film__more {
+    justify-self: start;
+    margin-top: 0.5rem;
+    display: inline-flex;
+    gap: 0.5rem;
+    padding-bottom: 0.2rem;
+    border-bottom: 1px solid var(--rule);
+    color: var(--fg);
+    transition: border-color 0.4s var(--ease-dust), color 0.4s var(--ease-dust);
+  }
+  .film__more:hover,
+  .film__more:focus-visible { color: var(--color-ochre); border-color: var(--color-ochre); }
+
+  /* — La nota de la fila de anuncios — */
+  .films__note { display: grid; gap: 1rem; align-content: end; order: -1; grid-row: 2; }
+  .films__note-kicker { color: var(--color-ochre); }
+  .films__note-title { margin: 0; font-size: clamp(2.15rem, 1.5rem + 3.1vw, 4.5rem); line-height: 1; }
+  .films__note-title em { font-style: italic; color: var(--color-ochre); }
+  .films__note-body { margin: 0; max-width: 32ch; color: var(--fg-muted); line-height: 1.6; }
+
   .films__more { margin: clamp(3.5rem, 8vw, 6rem) 0 0; display: flex; gap: 0.6rem; }
   .films__more span { color: var(--color-ochre); }
 
@@ -328,7 +365,9 @@ const items = films.map((f) => {
     .film:first-child .film__body { grid-column: 9 / -1; padding-bottom: 0.25rem; }
 
     /* Las siguientes, en una fila: dos verticales y una apaisada */
-    .film:not(:first-child)[data-ratio='9/16'] { grid-column: span 3; }
+    .films__note { grid-column: 1 / span 5; grid-row: 2; align-self: end; padding-bottom: 0.25rem; }
+    .film:nth-child(2) { grid-column-start: 7; }
+    .film:not(:first-child)[data-ratio='9/16'] { grid-column-end: span 3; }
     .film:not(:first-child)[data-ratio='16/9'],
     .film:not(:first-child)[data-ratio='3/2'] { grid-column: span 6; }
     .film[data-ratio='9/16'] .film__media { max-width: none; }

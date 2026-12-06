@@ -10,7 +10,7 @@
  */
 
 export const en = {
-  role: 'Content creator',
+  role: 'Director & creator',
   nav: [
     { label: 'Who', href: '#who', index: '01' },
     { label: 'Work', href: '#work', index: '02' },
@@ -20,9 +20,9 @@ export const en = {
   ],
   footer: { where: 'Where', index: 'Index', follow: 'Follow', write: 'Write', made: 'Built with dust and patience', by: 'Design and development by' },
   location: 'Murcia, Spain',
-  title: 'Running, travel and lifestyle content for brands',
+  title: 'Director and creator — sport and brand films',
   description:
-    'Diego DPL is a running, travel and lifestyle content creator based in Murcia, Spain. He directs, shoots and edits his own work with a documentary, film-grain look. Available for brand campaigns across Europe and beyond.',
+    'Diego DPL is a director and creator based in Murcia, Spain. He directs, shoots and edits sport and brand films with a documentary, film-grain look. Available for brand campaigns across Europe and beyond.',
   claim:
     'Running, travel and the kind of stories you only tell after you have walked them.',
   /** The same line for the hero, with the word that gets the serif accent */
@@ -33,6 +33,12 @@ export const en = {
     'I shoot what I know: empty roads, hard midday light, people who keep going after it stops being fun. Real grain, warm colour, nothing plastic. If the sweat is there, you see it.',
     'I work with brands that understand an audience is not rented for one post. It is built the same way as everything else: by showing up again the next day.',
   ],
+
+  filmsNote: {
+    kicker: 'MasMusculo · Sports nutrition',
+    title: ['Two commercials,', 'one brand.'],
+    body: 'Two vertical pieces for the same brand, a week apart. From the idea to the master.',
+  },
 
   /** The films. Keyed by `slug` in `films` (site.ts); media is shared. */
   films: {
@@ -62,15 +68,6 @@ export const en = {
         'Twenty-seven seconds, vertical. Protein as part of the post-run routine: kit in the washing machine, shake on the table, and wait.',
       credits: ['Idea and script', 'Shoot', 'Edit and colour', 'Vertical 9:16'],
       alt: 'Diego seen from inside the washing machine drum, taking out his running kit',
-    },
-    fisioclinic: {
-      title: 'Christmas lunch',
-      kind: 'Event',
-      subtitle: 'FisioClinic',
-      summary:
-        'A clinic\'s Christmas lunch told in one minute: from the car to the table, and from the table to the dance floor.',
-      credits: ['Event coverage', 'Handheld', 'Edit and colour'],
-      alt: 'A hand holds an instant photo of the team in front of the dining room where the lunch takes place',
     },
   },
 

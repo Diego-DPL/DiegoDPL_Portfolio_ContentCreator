@@ -114,9 +114,9 @@ await mkdir(TMP, { recursive: true });
 const tarjetas = [
   {
     salida: 'og.jpg',
-    kicker: 'Creador de contenido',
+    kicker: 'Director y creador',
     titulo: 'Diego<em>DPL</em>',
-    pie: '<span>Running · Viajes · Lifestyle</span><b>diegodpl.com</b>',
+    pie: '<span>Deporte · Marca · Documental</span><b>diegodpl.com</b>',
   },
   {
     salida: 'og-diario.jpg',

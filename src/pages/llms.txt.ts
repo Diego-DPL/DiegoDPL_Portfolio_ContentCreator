@@ -18,7 +18,7 @@ export async function GET(context: APIContext) {
 
   const texto = `# ${site.name}
 
-> ${site.role} de running, viajes y estilo de vida, afincado en ${site.location}.
+> ${site.role} de piezas de deporte y marca, afincado en ${site.location}.
 > Dirige, rueda y edita piezas de deporte y marca con una mirada documental.
 
 Diego DPL trabaja con marcas de running, outdoor, viajes y lifestyle. Se
@@ -29,7 +29,7 @@ intermediarios. Idiomas: ${site.languages.join(', ')}.
 ${metrics.map((m) => `- ${m.label}: ${m.value.toLocaleString('es-ES')}${m.suffix ?? ''}${m.note ? ` (${m.note})` : ''}`).join('\n')}
 
 ## Piezas
-${films.map((f) => `- ${f.title} — ${f.subtitle} (${f.kind}, ${f.duration}): ${f.summary}`).join('\n')}
+${films.map((f) => `- [${f.title} — ${f.subtitle}](${base}/trabajo/${f.slug}/) (${f.kind}, ${f.duration}): ${f.summary}`).join('\n')}
 
 ## Servicios
 ${services.map((s) => `- ${s.title}: ${s.body}`).join('\n')}

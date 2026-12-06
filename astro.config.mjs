@@ -42,6 +42,7 @@ export default defineConfig({
         }
         if (ruta === '/') return { ...item, priority: 1.0 };
         if (ruta === '/media-kit/') return { ...item, priority: 0.9 };
+        if (ruta.startsWith('/trabajo/')) return { ...item, priority: 0.8 };
         return item;
       },
     }),
