@@ -129,6 +129,18 @@ export function initWind(): void {
     { passive: true },
   );
 
+  // Cuando se abre una pieza de vídeo, el viento calla: suena la pieza
+  document.addEventListener('cine:open', () => {
+    if (!ctx || !on) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0, ctx.currentTime, 0.25);
+  });
+  document.addEventListener('cine:close', () => {
+    if (!ctx || !on) return;
+    master.gain.cancelScheduledValues(ctx.currentTime);
+    master.gain.setTargetAtTime(0.55, ctx.currentTime, 0.9);
+  });
+
   // En otra pestaña, silencio; al volver, el viento sigue donde estaba
   document.addEventListener('visibilitychange', () => {
     if (!ctx || !on) return;

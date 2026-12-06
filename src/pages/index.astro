@@ -4,11 +4,12 @@ import Hero from '~/components/sections/Hero.astro';
 import Dawn from '~/components/Dawn.astro';
 import Manifesto from '~/components/sections/Manifesto.astro';
 import Desierto from '~/components/sections/Desierto.astro';
+import Films from '~/components/sections/Films.astro';
 import Work from '~/components/sections/Work.astro';
 import About from '~/components/sections/About.astro';
 import Numbers from '~/components/sections/Numbers.astro';
 import Contact from '~/components/sections/Contact.astro';
-import { site } from '~/data/site';
+import { site, films } from '~/data/site';
 
 // Las dos entradas al sitio, una por idioma. Sin esto Google puede tomar la
 // versión en inglés por contenido duplicado.
@@ -17,9 +18,29 @@ const alternates = [
   { hreflang: 'en', href: new URL('/en/', site.url).href },
   { hreflang: 'x-default', href: new URL('/', site.url).href },
 ];
+
+// Cada pieza como VideoObject: es lo que permite a Google enseñarla con
+// miniatura y duración en los resultados.
+import { getImage } from 'astro:assets';
+const videoSchema = await Promise.all(
+  films.map(async (f) => {
+    const thumb = await getImage({ src: f.poster, width: 1200, format: 'jpg' });
+    const tr = f;
+    return {
+      '@type': 'VideoObject',
+      name: `${tr.title} — ${tr.subtitle}`,
+      description: tr.summary,
+      thumbnailUrl: new URL(thumb.src, site.url).href,
+      contentUrl: new URL(f.src, site.url).href,
+      uploadDate: `${f.date}T12:00:00+01:00`,
+      duration: `PT${Math.floor(f.seconds / 60)}M${f.seconds % 60}S`,
+      creator: { '@id': `${site.url}/#diego` },
+    };
+  }),
+);
 ---
 
-<Base alternates={alternates}>
+<Base alternates={alternates} schema={videoSchema}>
   <!--
     El orden es el del viaje: la llamada, el desierto, las pruebas,
     quién eres al volver, y la invitación a que alguien camine contigo.
@@ -29,6 +50,7 @@ const alternates = [
   <Dawn />
   <Manifesto />
   <Desierto />
+  <Films />
   <Work />
   <About />
   <Numbers />

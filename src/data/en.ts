@@ -29,10 +29,41 @@ export const en = {
   claimHtml: 'Running, travel and the kind of stories you only tell <em>after</em> you have walked them.',
 
   intro: [
-    'I direct, shoot and edit everything myself. No crew, no agency in the middle — you talk to the person doing the work, and the piece you approve is the piece that ships.',
+    'I direct, shoot and edit sport and brand films myself. No agency in the middle — you talk to the person doing the work, and the piece you approve is the piece that ships.',
     'I shoot what I know: empty roads, hard midday light, people who keep going after it stops being fun. Real grain, warm colour, nothing plastic. If the sweat is there, you see it.',
     'I work with brands that understand an audience is not rented for one post. It is built the same way as everything else: by showing up again the next day.',
   ],
+
+  /** The films. Keyed by `slug` in `films` (site.ts); media is shared. */
+  films: {
+    'mi-camino': {
+      title: 'Mi Camino',
+      kind: 'Documentary series',
+      subtitle: 'EP 01 · The beginning',
+      summary:
+        'The first episode of the series documenting my road to London 2027. An ordinary morning and one question in front of the microphone: why do this at all. In Spanish.',
+      credits: ['Direction', 'Camera and drone', 'Interview', 'Edit and colour'],
+      alt: 'A tiny runner approaches along a dirt road under a large tree in full sun',
+    },
+    geles: {
+      title: 'Energy gels',
+      kind: 'Commercial',
+      subtitle: 'MasMusculo',
+      summary:
+        'Twenty-six seconds, vertical. The gel shows up where it is actually used: halfway through a long run across the centre of Murcia.',
+      credits: ['Idea and script', 'Shoot', 'Edit and colour', 'Vertical 9:16'],
+      alt: 'A runner in a blue shirt runs through a stone archway in a street in central Murcia',
+    },
+    fisioclinic: {
+      title: 'Christmas lunch',
+      kind: 'Event',
+      subtitle: 'FisioClinic',
+      summary:
+        'A clinic\'s Christmas lunch told in one minute: from the car to the table, and from the table to the dance floor.',
+      credits: ['Event coverage', 'Handheld', 'Edit and colour'],
+      alt: 'A hand holds an instant photo of the team in front of the dining room where the lunch takes place',
+    },
+  },
 
   /** Captions for the gallery. Same order as `work` in site.ts. */
   captions: [
@@ -143,7 +174,7 @@ export const en = {
   faqs: [
     {
       q: 'Who shoots and edits?',
-      a: 'I do. From the idea to the master: concept, shoot, edit and colour. No crew and no subcontractors, so you always speak to the person doing the work.',
+      a: 'I do. From the idea to the master: concept, shoot, edit and colour. No middlemen and no subcontractors, so you always speak to the person doing the work.',
     },
     {
       q: 'What does a collaboration cost?',

@@ -1,5 +1,5 @@
 import { getCollection } from 'astro:content';
-import { site, services, metrics, socials } from '~/data/site';
+import { site, services, metrics, socials, films } from '~/data/site';
 import type { APIContext } from 'astro';
 
 /**
@@ -19,20 +19,23 @@ export async function GET(context: APIContext) {
   const texto = `# ${site.name}
 
 > ${site.role} de running, viajes y estilo de vida, afincado en ${site.location}.
-> Dirige, rueda y edita sus propias piezas con una estética documental analógica.
+> Dirige, rueda y edita piezas de deporte y marca con una mirada documental.
 
 Diego DPL trabaja con marcas de running, outdoor, viajes y lifestyle. Se
-encarga del proceso completo —concepto, rodaje, edición y entrega— sin equipo
-intermedio. Idiomas: ${site.languages.join(', ')}.
+encarga del proceso completo —dirección, rodaje, edición y entrega— sin
+intermediarios. Idiomas: ${site.languages.join(', ')}.
 
 ## Audiencia
 ${metrics.map((m) => `- ${m.label}: ${m.value.toLocaleString('es-ES')}${m.suffix ?? ''}${m.note ? ` (${m.note})` : ''}`).join('\n')}
+
+## Piezas
+${films.map((f) => `- ${f.title} — ${f.subtitle} (${f.kind}, ${f.duration}): ${f.summary}`).join('\n')}
 
 ## Servicios
 ${services.map((s) => `- ${s.title}: ${s.body}`).join('\n')}
 
 ## Páginas
-- [Inicio](${base}/): portafolio, manifiesto y galería de encuadres.
+- [Inicio](${base}/): piezas de vídeo, manifiesto y galería de encuadres.
 - [Media kit](${base}/media-kit): audiencia, servicios y forma de trabajar. Para marcas.
 - [Diario](${base}/diario): textos sobre entrenamiento, viajes y oficio.
 - [English](${base}/en/): full pitch in English for international brands and agencies.

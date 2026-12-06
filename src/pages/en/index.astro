@@ -12,8 +12,9 @@ import DustFrame from '~/components/DustFrame.astro';
 import Marquee from '~/components/Marquee.astro';
 import Hero from '~/components/sections/Hero.astro';
 import Dawn from '~/components/Dawn.astro';
+import Films from '~/components/sections/Films.astro';
 import Desierto from '~/components/sections/Desierto.astro';
-import { site, work, metrics, audience, socials, contact, certification } from '~/data/site';
+import { site, films, work, metrics, audience, socials, contact, certification } from '~/data/site';
 import { en } from '~/data/en';
 import casaSierra from '~/assets/media/casa-sierra.jpg';
 
@@ -41,6 +42,27 @@ const schema = [
     })),
   },
 ];
+
+// Cada pieza como VideoObject: es lo que permite a Google enseñarla con
+// miniatura y duración en los resultados.
+import { getImage } from 'astro:assets';
+const videoSchema = await Promise.all(
+  films.map(async (f) => {
+    const thumb = await getImage({ src: f.poster, width: 1200, format: 'jpg' });
+    const tr = { ...f, ...en.films[f.slug as keyof typeof en.films] };
+    return {
+      '@type': 'VideoObject',
+      name: `${tr.title} — ${tr.subtitle}`,
+      description: tr.summary,
+      thumbnailUrl: new URL(thumb.src, site.url).href,
+      contentUrl: new URL(f.src, site.url).href,
+      uploadDate: `${f.date}T12:00:00+01:00`,
+      duration: `PT${Math.floor(f.seconds / 60)}M${f.seconds % 60}S`,
+      creator: { '@id': `${site.url}/#diego` },
+    };
+  }),
+);
+schema.push(...(videoSchema as never[]));
 
 const brandsEn = [
   'Available for collaborations',
@@ -122,15 +144,17 @@ const brandsEn = [
 
   <Desierto lang="en" />
 
-  <!-- Work -->
-  <section class="wk" id="work" data-tone="night" data-chapter="The work">
+  <!-- Work: the films first, then the stills -->
+  <Films lang="en" id="work" />
+
+  <section class="wk" data-tone="night" data-chapter="The frames">
     <div class="shell">
       <header class="hd2">
-        <p class="kicker" data-reveal>02 — Work</p>
+        <p class="kicker" data-reveal>Frames</p>
         <span class="rule" data-reveal="line"></span>
       </header>
       <p class="lede wk__lede" data-reveal>
-        Real frames, no production and no crew. This is what I can do and how it looks.
+        The stills. Each caption says what you see and what a brand can use it for.
       </p>
 
       <ul class="wk__grid">

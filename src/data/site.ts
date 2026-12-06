@@ -8,6 +8,11 @@ import caminoAlAnochecer from '~/assets/media/camino-al-anochecer.jpg';
 import horaAzul from '~/assets/media/hora-azul.jpg';
 import bajaElViento from '~/assets/media/baja-el-viento.jpg';
 
+// Fotogramas de portada de las piezas de vídeo (ver `films` más abajo)
+import filmMiCamino from '~/assets/media/film-mi-camino.jpg';
+import filmGeles from '~/assets/media/film-geles.jpg';
+import filmFisioclinic from '~/assets/media/film-fisioclinic.jpg';
+
 /**
  * FUENTE ÚNICA DE VERDAD
  * ----------------------
@@ -27,7 +32,7 @@ export const site = {
   /** Idiomas en los que trabajas, para el media kit */
   languages: ['Español', 'Inglés'],
   description:
-    'Portafolio de Diego DPL, creador de contenido de running, viajes y lifestyle. Dirección, fotografía y edición con estética documental analógica para marcas.',
+    'Diego DPL dirige, rueda y edita piezas de deporte y marca con una mirada documental. Running, viajes y lifestyle, desde Murcia.',
   tagline: 'El camino se hace levantando polvo.',
   /** Título de la portada en Google: qué haces y dónde, no sólo el nombre */
   homeTitle: 'Diego DPL — Creador de contenido de running y viajes en Murcia',
@@ -157,7 +162,105 @@ export const manifesto = {
 } as const;
 
 /* ------------------------------------------------------------------ */
-/* TRABAJO — sustituye por tus proyectos reales                        */
+/* PIEZAS — el trabajo en vídeo                                        */
+/* ------------------------------------------------------------------ */
+
+export type Film = {
+  slug: string;
+  title: string;
+  /** Qué tipo de pieza es. Sale como etiqueta encima del título. */
+  kind: string;
+  /** Para quién o dentro de qué. Segunda línea del título. */
+  subtitle: string;
+  summary: string;
+  /** Lo que hiciste tú en la pieza. Sale como etiquetas. */
+  credits: string[];
+  /** Duración como se lee ('2:14') y en segundos (para Google). */
+  duration: string;
+  seconds: number;
+  /** Fecha de la pieza, ISO. La usa el schema de vídeo. */
+  date: string;
+  /** Proporción real del vídeo: el marco se adapta, no recorta. */
+  ratio: '3 / 2' | '16 / 9' | '9 / 16';
+  /** Fotograma de portada, en src/assets/media/. */
+  poster: ImageMetadata;
+  /** Qué se ve en la portada, para quien no puede verla. */
+  alt: string;
+  /** La pieza entera, con sonido. En public/video/. */
+  src: string;
+  /** Unos segundos mudos que se mueven en la tarjeta. En public/video/. */
+  loop: string;
+};
+
+/**
+ * LAS PIEZAS
+ * ----------
+ * Lo primero que ve una marca en «Trabajo». La primera de la lista sale en
+ * grande; el resto, debajo. Cada vídeo son tres archivos:
+ *
+ *   public/video/<slug>.mp4        la pieza entera (H.264, con sonido)
+ *   public/video/<slug>-loop.mp4   7-8 s mudos para la tarjeta (< 1 MB)
+ *   src/assets/media/film-<slug>.jpg   la portada
+ *
+ * En el README («Poner un vídeo») están las órdenes de ffmpeg para sacarlos.
+ * Los textos en inglés van en `films` de en.ts, por `slug`.
+ */
+export const films: Film[] = [
+  {
+    slug: 'mi-camino',
+    title: 'Mi Camino',
+    kind: 'Serie documental',
+    subtitle: 'EP 01 · El principio',
+    summary:
+      'El primer capítulo de la serie que documenta mi camino hasta Londres 2027. Una mañana cualquiera y una pregunta delante del micro: por qué hago esto.',
+    credits: ['Dirección', 'Cámara y dron', 'Entrevista', 'Edición y color'],
+    duration: '2:14',
+    seconds: 134,
+    date: '2026-12-01',
+    ratio: '3 / 2',
+    poster: filmMiCamino,
+    alt: 'Un corredor diminuto se acerca por un camino de tierra bajo un árbol grande, a pleno sol',
+    src: '/video/mi-camino.mp4',
+    loop: '/video/mi-camino-loop.mp4',
+  },
+  {
+    slug: 'geles',
+    title: 'Geles',
+    kind: 'Anuncio',
+    subtitle: 'MasMusculo',
+    summary:
+      'Veintiséis segundos en vertical. El gel sale donde se usa de verdad: a mitad de una tirada por el centro de Murcia.',
+    credits: ['Idea y guion', 'Rodaje', 'Edición y color', 'Vertical 9:16'],
+    duration: '0:26',
+    seconds: 26,
+    date: '2026-11-22',
+    ratio: '9 / 16',
+    poster: filmGeles,
+    alt: 'Un corredor con camiseta azul cruza corriendo un arco de piedra en una calle del centro de Murcia',
+    src: '/video/geles.mp4',
+    loop: '/video/geles-loop.mp4',
+  },
+  {
+    slug: 'fisioclinic',
+    title: 'Comida de Navidad',
+    kind: 'Evento',
+    subtitle: 'FisioClinic',
+    summary:
+      'La comida de Navidad de una clínica contada en un minuto: del coche a la mesa y de la mesa a la pista.',
+    credits: ['Cobertura de evento', 'Cámara en mano', 'Edición y color'],
+    duration: '1:04',
+    seconds: 64,
+    date: '2026-11-29',
+    ratio: '16 / 9',
+    poster: filmFisioclinic,
+    alt: 'Una mano sostiene una foto instantánea del equipo delante del comedor donde se celebra la comida',
+    src: '/video/fisioclinic.mp4',
+    loop: '/video/fisioclinic-loop.mp4',
+  },
+];
+
+/* ------------------------------------------------------------------ */
+/* ENCUADRES — la galería de fotos                                    */
 /* ------------------------------------------------------------------ */
 
 export type WorkItem = {
@@ -195,8 +298,8 @@ export type WorkItem = {
  * ----------
  * No son campañas ni encargos: son encuadres reales. Cada pie describe lo
  * que se ve y qué demuestra que sabes hacer, que es lo que una marca
- * necesita saber antes de escribirte. Si algún día haces un trabajo de
- * cliente que puedas enseñar, ese sí merece su propia entrada.
+ * necesita saber antes de escribirte. Los trabajos con nombre y apellidos
+ * van arriba, en `films`.
  */
 export const work: WorkItem[] = [
   {
@@ -345,7 +448,7 @@ export const services: Service[] = [
 export const faqs = [
   {
     q: '¿Quién rueda y edita?',
-    a: 'Yo. De la idea al máster: concepto, rodaje, edición y color. No hay equipo intermedio ni subcontratas, así que hablas siempre con la persona que hace el trabajo.',
+    a: 'Yo. De la idea al máster: dirección, rodaje, edición y color. No hay intermediarios ni subcontratas, así que hablas siempre con la persona que hace el trabajo.',
   },
   {
     q: '¿Cuánto cuesta una colaboración?',
@@ -379,6 +482,9 @@ export const faqs = [
  * único cambio que hace falta, la marquesina sale sola en dos sitios.
  */
 export const brands = [
+  // Trabajos que se pueden nombrar (autorizados por las dos marcas)
+  'MasMusculo',
+  'FisioClinic',
   'Dirección creativa',
   'Rodaje en exteriores',
   'Edición y color',

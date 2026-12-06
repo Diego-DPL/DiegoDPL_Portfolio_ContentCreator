@@ -29,19 +29,56 @@ No hace falta tocar componentes.
 | Instagram, TikTok, YouTube, Strava | `socials` |
 | Menú de navegación | `nav` |
 | Manifiesto y los tres actos del camino | `manifesto` |
-| Galería de encuadres | `work` |
+| Piezas de vídeo | `films` |
+| Galería de encuadres (fotos) | `work` |
 | Números del media kit | `metrics` y `audience` |
 | Servicios para marcas | `services` |
 | Etiquetas de la marquesina | `brands` |
 | Opciones del formulario | `contact` |
 
-La galería (`work`) **no son encargos ni campañas**: es una selección de
+Los trabajos con nombre (serie, anuncio, evento) van en `films`. La galería
+de fotos (`work`) **no son encargos ni campañas**: es una selección de
 encuadres reales. Cada entrada lleva un `title` corto, un `caption` que
 describe qué se ve y qué demuestra que sabes hacer, y unas `capability` que
 salen como etiquetas. Está escrita así a propósito: una marca necesita saber
 qué le vas a entregar, y eso se enseña mejor con un pie honesto que con un
 caso de estudio inventado. Si algún día tienes un trabajo de cliente que
 puedas publicar, ese sí merece su propia entrada con nombre y año.
+
+### Poner un vídeo
+
+La sección «Trabajo» abre con las piezas de vídeo (`films` en `site.ts`). La
+primera de la lista sale en grande. Cada pieza son tres archivos, y se sacan
+del máster con `ffmpeg`:
+
+```bash
+# 1. La pieza entera, con sonido (ajusta scale a la proporción del vídeo)
+ffmpeg -i master.mp4 -vf "scale=1920:1080,format=yuv420p" -c:v libx264 -preset slow \
+  -crf 24 -maxrate 3M -bufsize 6M -c:a aac -b:a 128k -movflags +faststart \
+  public/video/mi-pieza.mp4
+
+# 2. El bucle mudo de la tarjeta: 7-8 s desde el segundo que elijas (-ss)
+ffmpeg -ss 12 -t 8 -i master.mp4 -an -vf "scale=960:540,format=yuv420p" -c:v libx264 \
+  -preset slow -crf 27 -maxrate 1200k -bufsize 2400k -movflags +faststart \
+  public/video/mi-pieza-loop.mp4
+
+# 3. La portada: un fotograma
+ffmpeg -ss 12 -i master.mp4 -frames:v 1 -q:v 2 src/assets/media/film-mi-pieza.jpg
+```
+
+Luego añade la entrada en `films` (y su texto en inglés en `films` de
+`en.ts`, con el mismo `slug`). `ratio` tiene que ser la proporción real del
+vídeo: el marco se adapta a ella, no recorta.
+
+- Los vídeos **no** llevan el filtro de «revelado» de las fotos: el color de
+  la pieza es parte del trabajo.
+- El bucle no se descarga hasta que la tarjeta se acerca a pantalla, y la
+  pieza entera sólo al pulsar. La portada pesa lo que una foto.
+- Las tres piezas actuales suman ~63 MB en `public/video/`. Si algún día hay
+  diez, conviene sacarlas del repositorio (Vercel Blob o similar) y dejar en
+  `src` y `loop` la URL completa.
+- Salen también en `/media-kit` y en `/en/`, y cada una lleva su ficha
+  `VideoObject` para Google.
 
 ### Poner tus fotos
 
@@ -143,10 +180,11 @@ Si vuelves a poner el retrato del hero, quedará encima del sol: mueve el sol
 
 Lo que falta para presentar la web a Awwwards depende de material propio:
 
-- [ ] **Vídeo.** Un loop corto (5-10 s, sin sonido, con grano) corriendo en
-      el desierto. Sitio natural: la sección fija «El desierto», en lugar de
-      la foto, y/o dentro de las tarjetas de «Trabajo». Pásalo en `.mp4`
-      (H.264, ≤ 4 MB) y se integra.
+- [x] **Vídeo en «Trabajo».** Hecho (dic. 2026): Mi Camino EP 01, el anuncio
+      de geles de MasMusculo y la comida de Navidad de FisioClinic.
+- [ ] **Vídeo del desierto.** Sigue faltando el loop corto (5-10 s, sin
+      sonido) de una figura pequeña corriendo en un paisaje árido, para la
+      sección fija «El desierto» en lugar de la foto.
 - [ ] **Fotos.** 4-5 fotos a la altura del diseño, a ser posible hechas con
       este concepto en mente (horizonte, figura pequeña, luz rasante).
       La más débil ahora es «A pulmón» (cielo azul de móvil).

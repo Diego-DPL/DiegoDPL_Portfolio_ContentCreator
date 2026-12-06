@@ -1,0 +1,403 @@
+---
+/**
+ * LAS PIEZAS
+ * ----------
+ * El trabajo en vídeo: lo primero que busca una marca. Cada tarjeta enseña
+ * su portada y, cuando entra en pantalla, unos segundos mudos en bucle. Al
+ * pulsar se abre la pieza entera, con sonido, en una sala a oscuras
+ * (`scripts/films.ts`).
+ *
+ * Los vídeos NO pasan por el «revelado» que llevan las fotos del sitio: el
+ * color de cada pieza es parte del trabajo y se enseña tal cual se entregó.
+ *
+ * Sin JavaScript cada tarjeta es un enlace normal al .mp4.
+ *
+ * `variant`:
+ *   'full'   portada y sección entera (inicio)
+ *   'plain'  sin cabecera propia, para meterla dentro de otra sección
+ */
+import { Image } from 'astro:assets';
+import { films } from '~/data/site';
+import { en } from '~/data/en';
+
+interface Props {
+  lang?: 'es' | 'en';
+  variant?: 'full' | 'plain';
+  id?: string;
+}
+const { lang = 'es', variant = 'full', id = 'trabajo' } = Astro.props;
+
+const t =
+  lang === 'en'
+    ? {
+        chapter: 'On film',
+        kicker: '02 — Work',
+        title: ['What I have', 'shot'],
+        lede: 'I direct, shoot and edit sport and brand films with a documentary eye. From Murcia.',
+        watch: 'Watch',
+        close: 'Close',
+        featured: 'Latest',
+        more: 'And frame by frame',
+        recent: 'Recent work',
+      }
+    : {
+        chapter: 'Lo rodado',
+        kicker: '02 — Trabajo',
+        title: ['Lo que', 'he rodado'],
+        lede: 'Dirijo, ruedo y edito piezas de deporte y marca con una mirada documental. Desde Murcia.',
+        watch: 'Ver',
+        close: 'Cerrar',
+        featured: 'Lo último',
+        more: 'Y fotograma a fotograma',
+        recent: 'Lo último que he rodado',
+      };
+
+const items = films.map((f) => {
+  const tr = lang === 'en' ? en.films[f.slug as keyof typeof en.films] : null;
+  return { ...f, ...(tr ?? {}) };
+});
+---
+
+<section
+  class:list={['films', `films--${variant}`]}
+  id={variant === 'full' ? id : undefined}
+  data-tone="night"
+  data-chapter={variant === 'full' ? t.chapter : undefined}
+  data-films
+>
+  <div class="shell">
+    {
+      variant === 'full' && (
+        <header class="films__head">
+          <div>
+            <p class="kicker" data-reveal>{t.kicker}</p>
+            <h2 class="films__title display t-xl" data-reveal style="--rv-delay:.08s">
+              {t.title[0]}<br /><em>{t.title[1]}</em>
+            </h2>
+          </div>
+          <p class="lede films__lede" data-reveal style="--rv-delay:.16s">{t.lede}</p>
+        </header>
+      )
+    }
+
+    {
+      variant === 'plain' && (
+        <header class="films__plainhead">
+          <p class="kicker" data-reveal>{t.recent}</p>
+          <span class="films__rule" data-reveal="line" />
+        </header>
+      )
+    }
+
+    <ul class="films__grid">
+      {
+        items.map((f, i) => (
+          <li class="film" data-ratio={f.ratio.replace(/\s/g, '')} data-reveal style={`--rv-delay:${(i % 2) * 90}ms`}>
+            <a
+              class="film__media"
+              href={f.src}
+              style={`aspect-ratio:${f.ratio}`}
+              data-film
+              data-film-title={`${f.title} — ${f.subtitle}`}
+              data-film-ratio={f.ratio}
+              data-no-storm
+              data-cursor="grow"
+              aria-label={`${t.watch}: ${f.title}, ${f.subtitle} (${f.duration})`}
+            >
+              <Image
+                src={f.poster}
+                alt={f.alt}
+                widths={[480, 800, 1200, 1700].filter((w) => w <= f.poster.width)}
+                sizes={
+                  i === 0
+                    ? '(min-width: 1000px) 62vw, 100vw'
+                    : f.ratio === '9 / 16'
+                      ? '(min-width: 1000px) 26vw, 100vw'
+                      : '(min-width: 1000px) 48vw, 100vw'
+                }
+                quality={64}
+                loading="lazy"
+                decoding="async"
+              />
+              {/* El bucle no se descarga hasta que la tarjeta se acerca a pantalla */}
+              <video
+                class="film__loop"
+                data-film-loop
+                data-src={f.loop}
+                muted
+                loop
+                playsinline
+                preload="none"
+                aria-hidden="true"
+                tabindex="-1"
+              />
+              <span class="film__shade" aria-hidden="true" />
+              <span class="film__play" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="14" height="14"><path d="M7 4.5v15l12-7.5z" fill="currentColor" /></svg>
+                <span>{t.watch}</span>
+                <span class="film__dur">{f.duration}</span>
+              </span>
+            </a>
+
+            <div class="film__body">
+              <p class="kicker film__kind">
+                {i === 0 && variant === 'full' ? `${t.featured} · ${f.kind}` : f.kind}
+              </p>
+              <h3 class="film__title display">
+                {f.title}
+                <span class="film__sub">{f.subtitle}</span>
+              </h3>
+              <p class="film__summary">{f.summary}</p>
+              <ul class="film__credits">
+                {f.credits.map((c) => <li>{c}</li>)}
+              </ul>
+            </div>
+          </li>
+        ))
+      }
+    </ul>
+
+    {variant === 'full' && <p class="kicker films__more" data-reveal><span aria-hidden="true">↓</span> {t.more}</p>}
+  </div>
+
+  {/* La sala: una sola para todas las piezas */}
+  <dialog class="cine" data-cine aria-label={t.watch}>
+    <div class="cine__bar">
+      <p class="kicker cine__title" data-cine-title></p>
+      <button class="cine__close kicker" type="button" data-cine-close>
+        {t.close} <span aria-hidden="true">✕</span>
+      </button>
+    </div>
+    <div class="cine__stage" data-cine-stage>
+      <video class="cine__video" data-cine-video controls playsinline preload="none"></video>
+    </div>
+  </dialog>
+</section>
+
+<style>
+  .films { padding-block: clamp(5rem, 11vw, 10rem) clamp(3rem, 6vw, 5rem); }
+  .films--plain { padding-block: 0 clamp(4.5rem, 9vw, 8rem); }
+  .films__plainhead { display: flex; align-items: center; gap: 1.5rem; margin-bottom: clamp(2rem, 5vw, 4rem); }
+  .films__rule { flex: 1; min-height: 1px; }
+
+  .films__head {
+    display: grid;
+    gap: 1.5rem;
+    margin-bottom: clamp(3rem, 7vw, 6rem);
+  }
+  .films__title { margin: 1rem 0 0; }
+  .films__title em { font-style: italic; color: var(--color-ochre); }
+  .films__lede { max-width: 34ch; margin: 0; }
+
+  .films__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: clamp(3.5rem, 8vw, 6rem) clamp(1.5rem, 4vw, 4rem);
+  }
+
+  .film { display: grid; gap: 1.5rem; align-content: start; min-width: 0; }
+
+  /* — El marco — */
+  .film__media {
+    position: relative;
+    display: block;
+    width: 100%;
+    overflow: hidden;
+    background: var(--bg-raised);
+    color: var(--color-sand-50);
+    isolation: isolate;
+  }
+  .film__media :global(img),
+  .film__loop {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 1.4s var(--ease-dust);
+  }
+  .film__loop { opacity: 0; transition: opacity 0.7s var(--ease-soft), transform 1.4s var(--ease-dust); }
+  .film__loop.is-playing { opacity: 1; }
+  .film__media:hover :global(img),
+  .film__media:hover .film__loop,
+  .film__media:focus-visible :global(img),
+  .film__media:focus-visible .film__loop { transform: scale(1.03); }
+  .film__media:focus-visible { outline: 2px solid var(--color-ochre); outline-offset: 4px; }
+
+  .film__shade {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    background: linear-gradient(180deg, transparent 55%, rgb(11 9 7 / 0.62));
+    pointer-events: none;
+  }
+
+  .film__play {
+    position: absolute;
+    left: clamp(0.9rem, 2vw, 1.5rem);
+    bottom: clamp(0.9rem, 2vw, 1.5rem);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    padding: 0.7rem 1.1rem 0.7rem 0.95rem;
+    border-radius: 999px;
+    background: color-mix(in oklab, var(--color-ink-900) 58%, transparent);
+    backdrop-filter: blur(8px);
+    font-family: var(--font-mono);
+    font-size: 0.68rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    transition: background 0.5s var(--ease-dust), color 0.5s var(--ease-dust);
+  }
+  .film__dur { opacity: 0.7; }
+  .film__media:hover .film__play,
+  .film__media:focus-visible .film__play {
+    background: var(--color-sand-50);
+    color: var(--color-ink-900);
+  }
+
+  /* — El texto — */
+  .film__body { display: grid; gap: 0.8rem; align-content: start; }
+  .film__kind { color: var(--color-ochre); }
+  .film__title {
+    margin: 0;
+    padding-bottom: 0.8rem;
+    border-bottom: 1px solid var(--rule);
+    font-size: clamp(1.9rem, 1.4rem + 1.8vw, 3.2rem);
+    line-height: 1.02;
+  }
+  .film__sub {
+    display: block;
+    margin-top: 0.5rem;
+    font-family: var(--font-mono);
+    font-size: 0.7rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+  .film__summary {
+    margin: 0;
+    max-width: 46ch;
+    line-height: 1.6;
+    color: var(--fg-muted);
+    text-wrap: pretty;
+  }
+  .film__credits {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0.3rem 0 0;
+    padding: 0;
+  }
+  .film__credits li {
+    padding: 0.35rem 0.75rem;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    font-family: var(--font-mono);
+    font-size: 0.62rem;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+  }
+
+  .films__more { margin: clamp(3.5rem, 8vw, 6rem) 0 0; display: flex; gap: 0.6rem; }
+  .films__more span { color: var(--color-ochre); }
+
+  /* En móvil la vertical no ocupa la pantalla entera */
+  .film[data-ratio='9/16'] .film__media { max-width: min(100%, 22rem); }
+
+  @media (min-width: 1000px) {
+    .films__head {
+      grid-template-columns: 1fr auto;
+      align-items: end;
+      gap: 4rem;
+    }
+    .films__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); align-items: end; }
+
+    /* La primera: a lo ancho, con el texto al lado */
+    .film:first-child {
+      grid-column: 1 / -1;
+      grid-template-columns: subgrid;
+      align-items: end;
+    }
+    .film:first-child .film__media { grid-column: 1 / span 8; }
+    .film:first-child .film__body { grid-column: 9 / -1; padding-bottom: 0.25rem; }
+
+    /* Las siguientes: la vertical estrecha, la apaisada ancha */
+    .film:not(:first-child)[data-ratio='9/16'] { grid-column: span 4; }
+    .film:not(:first-child)[data-ratio='16/9'],
+    .film:not(:first-child)[data-ratio='3/2'] { grid-column: span 7; }
+    .film:not(:first-child):nth-child(odd) { grid-column-end: -1; }
+    .film[data-ratio='9/16'] .film__media { max-width: none; }
+  }
+
+  /* ============================================================
+     LA SALA
+     ============================================================ */
+  .cine {
+    width: 100vw;
+    height: 100dvh;
+    max-width: none;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: rgb(7 6 5 / 0.96);
+    color: var(--color-sand-100);
+    opacity: 0;
+    transition:
+      opacity 0.45s var(--ease-soft),
+      overlay 0.45s allow-discrete,
+      display 0.45s allow-discrete;
+  }
+  .cine[open] { display: grid; grid-template-rows: auto minmax(0, 1fr); opacity: 1; }
+  @starting-style { .cine[open] { opacity: 0; } }
+  .cine::backdrop { background: rgb(7 6 5 / 0.9); }
+
+  .cine__bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1.5rem;
+    padding: 1rem clamp(1.25rem, 0.6rem + 3vw, 5rem);
+  }
+  .cine__title { margin: 0; color: var(--color-sand-300); }
+  .cine__close {
+    display: inline-flex;
+    gap: 0.6rem;
+    padding: 0.7rem 1rem;
+    border: 1px solid color-mix(in oklab, var(--color-sand-300) 28%, transparent);
+    border-radius: 999px;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    transition: background 0.4s var(--ease-dust), color 0.4s var(--ease-dust);
+  }
+  .cine__close:hover,
+  .cine__close:focus-visible { background: var(--color-sand-50); color: var(--color-ink-900); }
+
+  .cine__stage {
+    min-height: 0;
+    display: grid;
+    place-items: start center;
+    overflow: hidden;
+    padding: 0 clamp(0.5rem, 3vw, 4rem) clamp(1rem, 3vw, 2.5rem);
+  }
+  /* El tamaño exacto lo pone films.ts: el mayor que cabe sin recortar */
+  .cine__video {
+    max-width: 100%;
+    aspect-ratio: var(--cine-ratio, 16 / 9);
+    background: #000;
+    object-fit: contain;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .film__media :global(img),
+    .film__loop,
+    .cine { transition: none; }
+  }
+</style>

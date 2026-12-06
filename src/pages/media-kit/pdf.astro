@@ -16,7 +16,7 @@
  */
 import { Image } from 'astro:assets';
 import '~/styles/global.css';
-import { site, socials, metrics, audience, services, certification } from '~/data/site';
+import { site, socials, metrics, audience, services, certification, films } from '~/data/site';
 import portada from '~/assets/media/camino-al-anochecer.jpg';
 import retrato from '~/assets/media/diego-super8.jpg';
 
@@ -177,6 +177,21 @@ const año = new Date().getFullYear();
         }
       </ul>
 
+      <!-- Lo rodado: en papel no hay vídeo, así que título, tipo y dónde verlo -->
+      <div class="pz">
+        <p class="mono lbl">Piezas recientes · {site.url.replace('https://', '')}/#trabajo</p>
+        <ul class="pz__l">
+          {
+            films.map((f) => (
+              <li>
+                <span class="pz__t">{f.title}</span>
+                <span class="mono faint">{f.subtitle} · {f.kind} · {f.duration}</span>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
       <!-- La credencial: para el departamento legal de la marca, no para el creativo -->
       <div class="cert">
         <p class="mono lbl">Normativa publicitaria</p>
@@ -328,6 +343,12 @@ const año = new Date().getFullYear();
   .por img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 35%; }
 
   /* — Certificación — */
+  /* — Piezas — */
+  .pz { margin-bottom: 7mm; }
+  .pz__l { list-style: none; margin: 2mm 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6mm; }
+  .pz__l li { display: grid; gap: 1mm; padding-top: 2.5mm; border-top: 0.3mm solid var(--rule); }
+  .pz__t { font-family: var(--font-display); font-size: 14pt; line-height: 1.15; }
+
   .cert { margin-top: auto; padding-top: 6mm; border-top: 0.3mm solid var(--rule); }
   .cert__name { font-family: var(--font-display); font-size: 13pt; line-height: 1.25; margin-bottom: 1.5mm; }
 

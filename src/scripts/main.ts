@@ -7,6 +7,7 @@ import { initReveals, initCounters, initMarquees } from './scroll';
 import { initHorizon } from './horizon';
 import { initJourney } from './journey';
 import { initWind } from './wind';
+import { initFilms } from './films';
 import { initStorm } from './storm';
 import { initConsent, track } from './consent';
 
@@ -52,6 +53,11 @@ function initSmoothScroll(): Lenis | null {
       history.pushState(null, '', url.hash);
     });
   });
+
+  // La sala de vídeo (films.ts) se abre encima de todo: mientras tanto la
+  // página de detrás no debe moverse con la rueda.
+  document.addEventListener('cine:open', () => lenis.stop());
+  document.addEventListener('cine:close', () => lenis.start());
 
   return lenis;
 }
@@ -532,6 +538,7 @@ function boot(): void {
   initMarquees();
   initJourney();
   initWind();
+  initFilms();
   initStorm();
   initConsent();
 

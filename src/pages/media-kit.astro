@@ -1,6 +1,7 @@
 ---
 import Base from '~/layouts/Base.astro';
 import Marquee from '~/components/Marquee.astro';
+import Films from '~/components/sections/Films.astro';
 import DustFrame from '~/components/DustFrame.astro';
 import { site, metrics, audience, services, brands, faqs, certification, mediaKitPdf } from '~/data/site';
 import cenital from '~/assets/media/cenital.jpg';
@@ -58,9 +59,9 @@ const schema = [
         Trabajemos<br /><em>juntos</em>
       </h1>
       <p class="lede mk-hero__lede" data-reveal style="--rv-delay:.16s">
-        Dirijo, ruedo y edito contenido de running, viajes y estilo de vida con
-        una estética documental analógica. Sin equipo intermedio: hablas conmigo
-        y de mí sale la pieza terminada.
+        Dirijo, ruedo y edito piezas de deporte y marca con una mirada
+        documental. Sin intermediarios: hablas conmigo y de mí sale la pieza
+        terminada.
       </p>
 
       <div class="mk-hero__actions" data-reveal style="--rv-delay:.24s">
@@ -72,6 +73,9 @@ const schema = [
       </div>
     </div>
   </section>
+
+  <!-- Lo rodado: antes que los números, la prueba -->
+  <Films variant="plain" />
 
   <!-- Los números -->
   <section class="mk-nums" data-tone="day">
