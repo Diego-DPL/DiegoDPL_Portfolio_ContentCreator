@@ -36,12 +36,30 @@ export const en = {
 
   filmsNote: {
     kicker: 'MasMusculo · Sports nutrition',
-    title: ['Two commercials,', 'one brand.'],
-    body: 'Two vertical pieces for the same brand, a week apart. From the idea to the master.',
+    title: ['Three commercials,', 'one brand.'],
+    body: 'Three pieces for the same brand in just over a month. From the idea to the master.',
   },
 
   /** The films. Keyed by `slug` in `films` (site.ts); media is shared. */
   films: {
+    'mi-camino-02': {
+      title: 'Mi Camino',
+      kind: 'Documentary series',
+      subtitle: 'EP 02 · The rush',
+      summary:
+        'The second episode of the series. A night of intervals on the track until I end up on the ground, and then an empty dry field to say what the track drowns out: I need to stop. In Spanish.',
+      credits: ['Direction', 'Camera and drone', 'Voice', 'Edit and colour'],
+      alt: 'Diego, out of focus on the left, looks towards a rocky hill rising over a dry almond field',
+    },
+    maltodextrina: {
+      title: 'Maltodextrin',
+      kind: 'Commercial',
+      subtitle: 'MasMusculo',
+      summary:
+        'Twenty-six seconds. Maltodextrin told from the kitchen counter: the scale, the scoop and the soft flask that later goes with you to the track.',
+      credits: ['Idea and script', 'Shoot', 'Edit and colour', 'Horizontal 3:2'],
+      alt: 'A hand pours a scoop of maltodextrin into a soft flask, with the MasMusculo bag out of focus beside it',
+    },
     'mi-camino': {
       title: 'Mi Camino',
       kind: 'Documentary series',

@@ -12,6 +12,8 @@ import bajaElViento from '~/assets/media/baja-el-viento.jpg';
 import filmMiCamino from '~/assets/media/film-mi-camino.jpg';
 import filmGeles from '~/assets/media/film-geles.jpg';
 import filmProteina from '~/assets/media/film-proteina.jpg';
+import filmMiCamino02 from '~/assets/media/film-mi-camino-02.jpg';
+import filmMaltodextrina from '~/assets/media/film-maltodextrina.jpg';
 import miCamino1 from '~/assets/media/film-mi-camino-1.jpg';
 import miCamino2 from '~/assets/media/film-mi-camino-2.jpg';
 import miCamino3 from '~/assets/media/film-mi-camino-3.jpg';
@@ -21,6 +23,12 @@ import geles3 from '~/assets/media/film-geles-3.jpg';
 import proteina1 from '~/assets/media/film-proteina-1.jpg';
 import proteina2 from '~/assets/media/film-proteina-2.jpg';
 import proteina3 from '~/assets/media/film-proteina-3.jpg';
+import miCamino021 from '~/assets/media/film-mi-camino-02-1.jpg';
+import miCamino022 from '~/assets/media/film-mi-camino-02-2.jpg';
+import miCamino023 from '~/assets/media/film-mi-camino-02-3.jpg';
+import maltodextrina1 from '~/assets/media/film-maltodextrina-1.jpg';
+import maltodextrina2 from '~/assets/media/film-maltodextrina-2.jpg';
+import maltodextrina3 from '~/assets/media/film-maltodextrina-3.jpg';
 
 /**
  * FUENTE ÚNICA DE VERDAD
@@ -228,44 +236,44 @@ export type Film = {
  * Los textos en inglés van en `films` de en.ts, por `slug`.
  */
 /**
- * La nota que acompaña a los dos anuncios en la fila de abajo: dos piezas
+ * La nota que acompaña a los anuncios en la fila de abajo: varias piezas
  * para la misma marca dicen más juntas que por separado.
  */
 export const filmsNote = {
   kicker: 'MasMusculo · Nutrición deportiva',
-  title: ['Dos anuncios,', 'una marca.'],
-  body: 'Dos piezas verticales para la misma marca, con una semana de diferencia. De la idea al máster.',
+  title: ['Tres anuncios,', 'una marca.'],
+  body: 'Tres piezas para la misma marca en poco más de un mes. De la idea al máster.',
 } as const;
 
 export const films: Film[] = [
   {
-    slug: 'mi-camino',
+    slug: 'mi-camino-02',
     title: 'Mi Camino',
     kind: 'Serie documental',
-    subtitle: 'EP 01 · El principio',
+    subtitle: 'EP 02 · La prisa',
     summary:
-      'El primer capítulo de la serie que documenta mi camino hasta Londres 2027. Una mañana cualquiera y una pregunta delante del micro: por qué hago esto.',
-    credits: ['Dirección', 'Cámara y dron', 'Entrevista', 'Edición y color'],
-    duration: '2:14',
-    seconds: 134,
-    date: '2026-12-01',
+      'El segundo capítulo de la serie. Una noche de series en la pista hasta acabar en el suelo, y después un secano vacío para decir lo que la pista no deja oír: necesito parar.',
+    credits: ['Dirección', 'Cámara y dron', 'Voz', 'Edición y color'],
+    duration: '1:44',
+    seconds: 104,
+    date: '2026-12-25',
     ratio: '3 / 2',
-    poster: filmMiCamino,
-    alt: 'Un corredor diminuto se acerca por un camino de tierra bajo un árbol grande, a pleno sol',
-    src: '/video/mi-camino.mp4',
-    loop: '/video/mi-camino-loop.mp4',
-    seoTitle: 'Mi Camino, EP 01 · El principio — serie documental de running',
+    poster: filmMiCamino02,
+    alt: 'Diego, desenfocado a la izquierda, mira hacia un monte de roca que se levanta sobre un secano de almendros',
+    src: '/video/mi-camino-02.mp4',
+    loop: '/video/mi-camino-02-loop.mp4',
+    seoTitle: 'Mi Camino, EP 02 · La prisa — serie documental de running',
     client: 'Proyecto propio',
     format: 'Horizontal 3:2',
     story: [
-      'Mi Camino es la serie en la que documento la preparación hasta Londres 2027. No es un diario de entrenamientos: es el intento de contestar, capítulo a capítulo, a la pregunta que abre este primero — por qué hago esto.',
-      'El principio empieza donde empieza cualquier día: la persiana, el baño, el coche. Después, delante del micro, lo que cuesta más decir que correr: que llevo mucho tiempo buscando que me acepten, y que un objetivo así obliga a correr solo, a cambiar y a renunciar a cosas. Es también el camino que quiero hacer por dentro: aceptarme, entenderme y, sobre todo, respetarme.',
-      'Lo he dirigido, rodado y montado yo. Cámara en trípode para las rutinas, dron para la escala y una entrevista a una sola luz. El capítulo termina sin respuesta a propósito: es lo que quiero descubrir al final.',
+      'El primer capítulo preguntaba por qué hago esto. El segundo habla de cómo lo estoy haciendo: con prisa. Intentando llegar a todo y a todos, siempre pensando en lo que falta, en lo siguiente, en si estoy haciendo suficiente.',
+      'Está partido en dos a propósito. La primera mitad es una noche de series en la pista, rodada con el obturador lento y la cámara encima, hasta acabar tumbado en el suelo. Ahí entra la única frase de esa parte: necesito parar. La segunda mitad es lo contrario: coche, un camino recto entre campos de secano, un monte al fondo y la voz, por fin despacio. Esa prisa me acompaña todo el rato, incluso cuando paro.',
+      'Lo he dirigido, rodado y montado yo, con cámara en mano en la pista, trípode y dron en el campo. Termina con lo que quiero aprender en este camino: estar presente, poder quedarme un rato sin pensar en lo que viene después.',
     ],
     stills: [
-      { src: miCamino1, alt: 'Silueta de Diego levantando la persiana de su habitación al amanecer' },
-      { src: miCamino2, alt: 'Diego delante del espejo del baño, preparándose antes de salir' },
-      { src: miCamino3, alt: 'Diego conduciendo, de perfil, con la luz de la mañana entrando por la ventanilla' },
+      { src: miCamino021, alt: 'Los ojos de Diego reflejados en el retrovisor del coche, con el camino desenfocado delante' },
+      { src: miCamino022, alt: 'Diego corriendo una serie en la pista de atletismo de noche, bajo los focos' },
+      { src: miCamino023, alt: 'Diego sentado solo en la grada vacía de la pista de atletismo, de noche' },
     ],
   },
   {
@@ -320,12 +328,72 @@ export const films: Film[] = [
     story: [
       'La proteína no se toma en el gimnasio de los anuncios: se toma en casa, sudado, mientras gira la lavadora. Esa es la pieza. Llegas de entrenar, la ropa va al tambor, y el rato que tarda el lavado es el del batido.',
       'Está rodada en casa, con luz natural y un solo plano fijo en la mesa que deja la bolsa siempre a la vista sin señalarla. El cierre es el plano desde dentro de la lavadora: la rutina vuelve a empezar.',
-      'Idea, rodaje, edición y color son míos. Es la primera de las dos piezas que he hecho para MasMusculo; la segunda es la de los geles.',
+      'Idea, rodaje, edición y color son míos. Es la primera de las tres piezas que he hecho para MasMusculo; después vinieron la de los geles y la de la maltodextrina.',
     ],
     stills: [
       { src: proteina1, alt: 'Una lavadora en marcha con la ropa de entrenar dentro' },
       { src: proteina2, alt: 'Diego sentado a la mesa echando proteína en una taza, con la bolsa de MasMusculo al lado' },
       { src: proteina3, alt: 'Diego bebiendo el batido mientras mira el móvil, con la bolsa de proteína en la mesa' },
+    ],
+  },
+  {
+    slug: 'maltodextrina',
+    title: 'Maltodextrina',
+    kind: 'Anuncio',
+    subtitle: 'MasMusculo',
+    summary:
+      'Veintiséis segundos. La maltodextrina contada desde la encimera: la báscula, el cacito y el bidón blando que luego se va contigo a la pista.',
+    credits: ['Idea y guion', 'Rodaje', 'Edición y color', 'Horizontal 3:2'],
+    duration: '0:26',
+    seconds: 26,
+    date: '2026-12-21',
+    ratio: '3 / 2',
+    poster: filmMaltodextrina,
+    alt: 'Una mano vierte un cacito de maltodextrina en un bidón blando, con la bolsa de MasMusculo desenfocada al lado',
+    src: '/video/maltodextrina.mp4',
+    loop: '/video/maltodextrina-loop.mp4',
+    seoTitle: 'Anuncio de maltodextrina para MasMusculo — vídeo de nutrición para running',
+    client: 'MasMusculo',
+    format: 'Horizontal 3:2',
+    story: [
+      'La maltodextrina es un polvo blanco en una bolsa: por sí sola no dice nada. Lo que la hace interesante es el gesto de prepararla, así que el anuncio es ese gesto. Báscula a cero, un cacito, el bidón blando y el tapón.',
+      'La cocina está rodada muy cerca y con una luz roja que saca el producto del blanco de catálogo. Entre plano y plano se cuelan la carretera al atardecer y la pista de noche: para qué se prepara todo eso.',
+      'Idea, rodaje, edición y color son míos. Es la tercera pieza para MasMusculo y la primera en horizontal; comparte la pista de noche con el segundo capítulo de Mi Camino.',
+    ],
+    stills: [
+      { src: maltodextrina1, alt: 'Primer plano de unas manos cerrando el tapón de un bidón blando' },
+      { src: maltodextrina2, alt: 'Un cacito con maltodextrina sobre una báscula de cocina' },
+      { src: maltodextrina3, alt: 'Un corredor baja por una carretera de montaña entre pinos al atardecer' },
+    ],
+  },
+  {
+    slug: 'mi-camino',
+    title: 'Mi Camino',
+    kind: 'Serie documental',
+    subtitle: 'EP 01 · El principio',
+    summary:
+      'El primer capítulo de la serie que documenta mi camino hasta Londres 2027. Una mañana cualquiera y una pregunta delante del micro: por qué hago esto.',
+    credits: ['Dirección', 'Cámara y dron', 'Entrevista', 'Edición y color'],
+    duration: '2:14',
+    seconds: 134,
+    date: '2026-12-01',
+    ratio: '3 / 2',
+    poster: filmMiCamino,
+    alt: 'Un corredor diminuto se acerca por un camino de tierra bajo un árbol grande, a pleno sol',
+    src: '/video/mi-camino.mp4',
+    loop: '/video/mi-camino-loop.mp4',
+    seoTitle: 'Mi Camino, EP 01 · El principio — serie documental de running',
+    client: 'Proyecto propio',
+    format: 'Horizontal 3:2',
+    story: [
+      'Mi Camino es la serie en la que documento la preparación hasta Londres 2027. No es un diario de entrenamientos: es el intento de contestar, capítulo a capítulo, a la pregunta que abre este primero — por qué hago esto.',
+      'El principio empieza donde empieza cualquier día: la persiana, el baño, el coche. Después, delante del micro, lo que cuesta más decir que correr: que llevo mucho tiempo buscando que me acepten, y que un objetivo así obliga a correr solo, a cambiar y a renunciar a cosas. Es también el camino que quiero hacer por dentro: aceptarme, entenderme y, sobre todo, respetarme.',
+      'Lo he dirigido, rodado y montado yo. Cámara en trípode para las rutinas, dron para la escala y una entrevista a una sola luz. El capítulo termina sin respuesta a propósito: es lo que quiero descubrir al final.',
+    ],
+    stills: [
+      { src: miCamino1, alt: 'Silueta de Diego levantando la persiana de su habitación al amanecer' },
+      { src: miCamino2, alt: 'Diego delante del espejo del baño, preparándose antes de salir' },
+      { src: miCamino3, alt: 'Diego conduciendo, de perfil, con la luz de la mañana entrando por la ventanilla' },
     ],
   },
 ];

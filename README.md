@@ -74,7 +74,7 @@ vídeo: el marco se adapta a ella, no recorta.
   la pieza es parte del trabajo.
 - El bucle no se descarga hasta que la tarjeta se acerca a pantalla, y la
   pieza entera sólo al pulsar. La portada pesa lo que una foto.
-- Las tres piezas actuales suman ~55 MB en `public/video/`. Si algún día hay
+- Las cinco piezas actuales suman ~95 MB en `public/video/`. Si algún día hay
   diez, conviene sacarlas del repositorio (Vercel Blob o similar) y dejar en
   `src` y `loop` la URL completa.
 - Salen también en `/media-kit` y en `/en/`, y cada una lleva su ficha
