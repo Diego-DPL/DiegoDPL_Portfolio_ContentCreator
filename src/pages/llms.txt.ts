@@ -35,7 +35,7 @@ ${films.map((f) => `- [${f.title} — ${f.subtitle}](${base}/trabajo/${f.slug}/)
 ${services.map((s) => `- ${s.title}: ${s.body}`).join('\n')}
 
 ## Páginas
-- [Inicio](${base}/): piezas de vídeo, manifiesto y galería de encuadres.
+- [Inicio](${base}/): piezas de vídeo y galería de encuadres.
 - [Media kit](${base}/media-kit): audiencia, servicios y forma de trabajar. Para marcas.
 - [Diario](${base}/diario): textos sobre entrenamiento, viajes y oficio.
 - [English](${base}/en/): full pitch in English for international brands and agencies.

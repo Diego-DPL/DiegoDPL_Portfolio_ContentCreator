@@ -1,8 +1,6 @@
 ---
 import Base from '~/layouts/Base.astro';
 import Hero from '~/components/sections/Hero.astro';
-import Dawn from '~/components/Dawn.astro';
-import Manifesto from '~/components/sections/Manifesto.astro';
 import Desierto from '~/components/sections/Desierto.astro';
 import Films from '~/components/sections/Films.astro';
 import Work from '~/components/sections/Work.astro';
@@ -42,13 +40,11 @@ const videoSchema = await Promise.all(
 
 <Base alternates={alternates} schema={videoSchema}>
   <!--
-    El orden es el del viaje: la llamada, el desierto, las pruebas,
-    quién eres al volver, y la invitación a que alguien camine contigo.
-    Las secciones alternan noche y día para que la web respire.
+    Del hero se pasa casi directo al trabajo: quien entra viene a ver las
+    piezas. El manifiesto que iba aquí se quitó (distraía y retrasaba el
+    trabajo); el componente sigue en sections/Manifesto.astro.
   -->
   <Hero />
-  <Dawn />
-  <Manifesto />
   <Desierto />
   <Films />
   <Work />

@@ -141,14 +141,13 @@ export const socials = [
 /* ------------------------------------------------------------------ */
 
 export const nav = [
-  { label: 'El camino', href: '/#manifiesto', index: '01' },
-  { label: 'Trabajo', href: '/#trabajo', index: '02' },
-  { label: 'Sobre mí', href: '/#sobre-mi', index: '03' },
+  { label: 'Trabajo', href: '/#trabajo', index: '01' },
+  { label: 'Sobre mí', href: '/#sobre-mi', index: '02' },
   // `cta` lo pinta destacado: es la única entrada comercial del menú
-  { label: 'Marcas', href: '/media-kit', index: '04', cta: true },
+  { label: 'Marcas', href: '/media-kit', index: '03', cta: true },
   // El diario ya no va en el menú: sus entradas están para el buscador, no
   // para quien llega a la portada. Se enlaza desde el pie (Footer.astro).
-  { label: 'Contacto', href: '/#contacto', index: '05' },
+  { label: 'Contacto', href: '/#contacto', index: '04' },
 ] as const;
 
 /* ------------------------------------------------------------------ */
