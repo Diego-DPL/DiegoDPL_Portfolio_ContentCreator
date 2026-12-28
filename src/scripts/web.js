@@ -16,7 +16,12 @@ $$('.cab__nav a').forEach((a) => a.addEventListener('click', () => abrirMenu(fal
 addEventListener('keydown', (e) => { if (e.key === 'Escape' && cab.classList.contains('abierta')) { abrirMenu(false); menu.focus(); } });
 
 // Películas: bucles solo en pantalla, y nunca con movimiento reducido o ahorro de datos.
-const ver = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: si }) => { if (si) { v.src ||= v.dataset.bucle; v.play().then(() => v.classList.add('on')).catch(() => {}); } else v.pause(); }));
+// Si el móvil prohíbe reproducir solo (bajo consumo), se avanzan los fotogramas a mano hasta el primer toque.
+const presos = new Map(); let gira = false;
+const vuelta = (ahora) => { gira = presos.size > 0; if (!gira) return; requestAnimationFrame(vuelta); presos.forEach((t0, v) => { if (v.readyState < 2 || v.seeking || !v.duration) return; v.classList.add('on'); const t = (ahora - t0) / 1000 % (v.duration - .08); if (Math.abs(t - v.currentTime) > .075) v.currentTime = Math.max(0, t); }); };
+const rueda = (v) => v.play().then(() => { presos.delete(v); v.classList.add('on'); }).catch((e) => { if (e.name === 'NotAllowedError' && !presos.has(v)) { presos.set(v, performance.now()); if (!gira) { gira = true; requestAnimationFrame(vuelta); } } });
+const ver = new IntersectionObserver((es) => es.forEach(({ target: v, isIntersecting: si }) => { if (si) { if (!v.src) { v.preload = 'auto'; v.src = v.dataset.bucle; } rueda(v); } else { presos.delete(v); v.pause(); } }));
+for (const n of ['touchend', 'click']) addEventListener(n, () => [...presos.keys()].forEach(rueda), { passive: true });
 if (!quieto && !navigator.connection?.saveData) $$('[data-bucle]').forEach((v) => ver.observe(v));
 $$('[data-ver]').forEach((b) => b.addEventListener('click', () => abre(b.dataset.ver)));
 

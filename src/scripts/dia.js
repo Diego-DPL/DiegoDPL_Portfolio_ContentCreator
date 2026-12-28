@@ -22,7 +22,7 @@ export function dia(raiz) {
   const T = ini / d.fps, plano = (x) => { const k = pl.findIndex((p) => x < p.f); return k < 0 ? pl.length - 1 : k; }, lim = (x) => Math.max(0, Math.min(T - .05, x));
   const inicio = ligero ? pl[9].i + 1 : 0; // sin vídeo, el póster: el arco
   let t = inicio, meta = inicio, vel = 0, dir = 1, mano = false, anclado = false, pausado = !!ligero, visible = true, plAnt = -1, prisa = 0, sucio = true, tDib = -1;
-  let o, cols, filas, asp, atlas, atlasOk = false, gl, prog, cop, fbo, u, texV, texA, uPrev, ancho = 0, antes = 0, tAnt = t, real = .016, corre = false, eraPrisa;
+  let o, cols, filas, asp, atlas, atlasOk = false, gl, prog, cop, fbo, u, texV, texA, uPrev, proyector = false, reloj = 0, ultimo = 0, ancho = 0, antes = 0, tAnt = t, real = .016, corre = false, eraPrisa;
 
   // Horizontal o vertical, cada uno con su montaje. Al girar el móvil se cambia sin perder el instante.
   function monta(forzar) {
@@ -55,6 +55,7 @@ export function dia(raiz) {
   function dibuja(mov) {
     if (!gl) { if (vid.readyState > 1) raiz.classList.add('con-video'); return; }
     if (!sucio && !mov && !vel && tDib === vid.currentTime) return; // nada nuevo que enseñar
+    const espera = vid.seeking || vid.readyState < 2; if (proyector && !anclado && espera && performance.now() - ultimo < 900) return; // aguanta el fotograma mientras llega el siguiente
     const deAtlas = mov || vid.readyState < 2 || vid.seeking; if (deAtlas && !atlasOk) return; talla();
     if (!deAtlas) try { gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, texV); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGB, gl.RGB, gl.UNSIGNED_BYTE, vid); } catch { return sinGl(); }
     const k = plano(t), ac = cv.width / cv.height;
@@ -63,7 +64,7 @@ export function dia(raiz) {
     gl.uniform4f(u.rb, (k % cols) / cols, Math.floor(k / cols) / filas, 1 / cols, 1 / filas); gl.uniform2f(u.cob, ...(ac > asp ? [1, asp / ac] : [ac / asp, 1]));
     gl.uniform1f(u.mezcla, deAtlas ? 1 : 0); gl.uniform1f(u.vel, quieto ? 0 : vel); gl.uniform1f(u.dir, dir); gl.uniform1f(u.quema, quema()); gl.uniform1f(u.reloj, performance.now() / 900 % 500); gl.uniform1f(u.cola, Math.max(.4, real * 60)); gl.drawArrays(gl.TRIANGLES, 0, 3);
     gl.useProgram(cop); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.activeTexture(gl.TEXTURE0); gl.bindTexture(gl.TEXTURE_2D, fbo[0].x); gl.uniform1i(uPrev, 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
-    fbo.reverse(); raiz.classList.add('gl'); sucio = deAtlas; tDib = deAtlas ? -1 : vid.currentTime;
+    fbo.reverse(); raiz.classList.add('gl'); sucio = deAtlas; tDib = deAtlas ? -1 : vid.currentTime; if (!deAtlas) ultimo = performance.now();
   }
   // El velo: 0,7 s al empezar y al acabar el rollo, y un asomo de luz con la prisa.
   function quema() { if (quieto) return 0; const bordes = anclado || pausado ? 0 : Math.max(1 - t / .7, 1 - (T - t) / .7, 0); return Math.min(1, Math.max(bordes, vel * .6)); }
@@ -81,17 +82,24 @@ export function dia(raiz) {
     if (anclado) {
       t += (meta - t) * Math.min(1, dt * 14); mov = Math.abs(meta - t) > .05; if (!mov) t = meta;
       if (!vid.seeking && Math.abs(vid.currentTime - meta) > .04) ir(meta);
-      if (!mano && !mov && !vid.seeking) { anclado = false; arranca(); }
+      if (!mano && !mov && !vid.seeking) { anclado = false; reloj = meta; arranca(); }
+    } else if (proyector) {
+      if (!pausado) reloj = (reloj + real) % (T - .05); t = reloj;
     } else if (vid.readyState > 1) t = vid.currentTime;
     const v = Math.abs(t - tAnt) / dt; if (mov) dir = t > tAnt ? 1 : -1; tAnt = t;
     const obj = mov ? Math.min(1, v / 26) : 0; vel += (obj - vel) * Math.min(1, real * (obj > vel ? 14 : 5)); if (vel < .004) vel = 0;
     if (mano && v > 34) prisa = ahora + 900;
     dibuja(mov); rotulo(plano(t), ahora);
+    if (proyector && !pausado && !anclado && !vid.seeking && Math.abs(vid.currentTime - reloj) > .055) ir(reloj);
   }
   function sigue() { if (corre || !visible) return; corre = true; antes = performance.now(); requestAnimationFrame(paso); }
   function ir(x) { try { vid.currentTime = lim(x); } catch {} }
   function agarra(x, seco) { if (!vid.src) carga(); anclado = true; vid.pause(); meta = lim(x); if (seco) { t = tAnt = meta; sucio = true; } }
-  function arranca() { if (pausado || anclado || !visible || !vid.src) return; vid.play().catch((e) => { if (e.name === 'NotAllowedError') { pausado = true; pinta(); } }); }
+  // Con el modo de bajo consumo, iPhone y Mac prohíben reproducir solo, pero dejan moverse por el vídeo:
+  // entonces pasamos los fotogramas nosotros, y al primer toque se reproduce de verdad.
+  function arranca() { if (pausado || anclado || proyector || !visible || !vid.src || !vid.paused) return; vid.play().catch((e) => { if (e.name === 'NotAllowedError') { proyector = true; reloj = vid.currentTime; sigue(); } }); }
+  const toque = () => { if (proyector && !pausado) vid.play().then(() => { proyector = false; if (!visible || anclado) vid.pause(); }).catch(() => {}); };
+  for (const n of ['touchend', 'click', 'keydown']) addEventListener(n, toque, { passive: true });
   function pinta() { boton.textContent = pausado ? raiz.dataset.play : raiz.dataset.pausa; }
 
   // Pulsar salta limpio a ese plano; arrastrar mueve el montaje. El gesto vertical sigue siendo de la página.
