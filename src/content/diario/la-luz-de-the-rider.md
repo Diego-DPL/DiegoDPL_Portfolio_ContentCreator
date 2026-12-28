@@ -6,7 +6,6 @@ lugar: "Murcia"
 foto: carretera
 alt: "Una carretera estrecha y recta entre campos de secano, vista desde dentro del coche"
 pieza: mi-camino-02
-borrador: true
 ---
 
 Para la segunda mitad de *La prisa* tenía un plano de *The Rider* en la cabeza. Una persona, mucho campo y la última luz. Estuve buscando sitios que se le parecieran y encontré uno en Murcia, a unos cuarenta minutos.
