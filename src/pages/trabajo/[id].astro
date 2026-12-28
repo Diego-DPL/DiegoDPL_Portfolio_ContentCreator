@@ -1,0 +1,6 @@
+---
+import Ficha from '../../components/Ficha.astro';
+import { piezas } from '../../data/piezas';
+export const getStaticPaths = () => piezas.map((p) => ({ params: { id: p.id }, props: { p } }));
+---
+<Ficha p={Astro.props.p} lang="es" />

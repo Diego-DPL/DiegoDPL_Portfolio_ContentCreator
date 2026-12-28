@@ -1,0 +1,9 @@
+---
+import { textos } from '../data/textos';
+import { piezas, type Lang } from '../data/piezas';
+import Mandos from './Mandos.astro';
+const { lang } = Astro.props as { lang: Lang }; const p = textos[lang].pl;
+---
+<dialog class="cine" data-cine aria-label={textos[lang].p.ver} data-subs={piezas.filter((x) => x.subs).map((x) => x.id).join(' ')}>
+  <div class="cine__caja" data-player><button class="cine__x" type="button" data-cerrar>{p.cerrar}</button><div class="cine__v"><video playsinline preload="none"></video></div><Mandos lang={lang} /></div>
+</dialog>

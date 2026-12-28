@@ -1,30 +1,7 @@
-import rss from '@astrojs/rss';
-import { getCollection } from 'astro:content';
-import { site } from '~/data/site';
-import type { APIContext } from 'astro';
-
-/**
- * Feed del diario. Sirve para lectores RSS, agregadores y algunos
- * rastreadores. Se genera solo a partir de las entradas publicadas.
- */
-export async function GET(context: APIContext) {
-  const posts = (await getCollection('journal', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf(),
-  );
-
-  return rss({
-    title: `Diario — ${site.name}`,
-    description:
-      'Notas del camino: entrenamiento, viajes, oficio y la parte del trabajo que nadie ve.',
-    site: context.site ?? site.url,
-    trailingSlash: true,
-    items: posts.map((post) => ({
-      title: post.data.title,
-      description: post.data.excerpt,
-      pubDate: post.data.date,
-      link: `/diario/${post.id}/`,
-      categories: [...post.data.tags],
-    })),
-    customData: '<language>es-ES</language>',
-  });
+import { notas } from '../data/diario';
+const x = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+export async function GET() {
+  const e = await notas();
+  const items = e.map((p) => { const u = `https://diegodpl.com/diario/${p.id}/`; return `<item><title>${x(p.data.titulo)}</title><link>${u}</link><guid isPermaLink="true">${u}</guid><description>${x(p.data.resumen)}</description><pubDate>${p.data.fecha.toUTCString()}</pubDate></item>`; }).join('');
+  return new Response(`<?xml version="1.0" encoding="UTF-8"?><rss version="2.0"><channel><title>Diario de Diego DPL</title><description>Notas de rodaje, entrenamiento, viajes y oficio.</description><link>https://diegodpl.com/</link><language>es-ES</language>${items}</channel></rss>`, { headers: { 'Content-Type': 'application/xml; charset=utf-8' } });
 }

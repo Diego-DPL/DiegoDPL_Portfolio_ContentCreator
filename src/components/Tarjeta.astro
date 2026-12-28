@@ -1,0 +1,16 @@
+---
+import { mmss, type Lang, type Pieza } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+import Img from './Img.astro';
+const { p, lang, sizes = '50vw', bucle = false } = Astro.props as { p: Pieza; lang: Lang; sizes?: string; bucle?: boolean }; const t = textos[lang];
+---
+<article class="tj">
+  <button class="tj__m" type="button" data-ver={p.id} aria-label={`${t.p.ver}: ${p.titulo[lang]}, ${mmss(p.seg)}`} style={`aspect-ratio:${p.vertical ? '9/16' : '3/2'}`}>
+    <Img n={`piezas/${p.id}`} alt={p.alt[lang]} sizes={sizes} />
+    {bucle && <video muted loop playsinline preload="none" data-bucle={`/video/${p.id}-loop.mp4`} aria-hidden="true" tabindex="-1"></video>}
+    <span class="tj__p" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z" /></svg>{mmss(p.seg)}</span>
+  </button>
+  <h3><a href={rutas[lang].pieza(p.id)}>{p.narra ? p.narra[lang] : p.titulo[lang]}</a></h3>
+  <p>{p.narra ? p.titulo[lang] : `${t.serie.ep} ${p.serie}`}</p>
+</article>

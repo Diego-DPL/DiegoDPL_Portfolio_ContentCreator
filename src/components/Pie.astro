@@ -1,0 +1,14 @@
+---
+import type { Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { redes, rutas } from '../data/rutas';
+const { lang } = Astro.props as { lang: Lang }; const t = textos[lang], r = rutas[lang];
+const rs = ([['Instagram', redes.instagram], ['TikTok', redes.tiktok], ['YouTube', redes.youtube], ['Strava', redes.strava]] as const).filter(([, u]) => u);
+---
+<footer class="pie">
+  <p><strong>Diego DPL</strong><br />{t.pie.base}<br /><a href="mailto:info@diegodpl.com">info@diegodpl.com</a></p>
+  <ul><li><a href={r.serie}>{t.serie.h}</a></li><li><a href={r.fotos}>{t.nav.fotos}</a></li><li><a href={r.diario}>{t.nav.diario}</a></li><li><a href={r.kit}>{t.pie.marcas}</a></li></ul>
+  <ul>{rs.map(([n, u]) => <li><a href={u} rel="me noopener">{n}</a></li>)}</ul>
+  <ul><li><a href="/privacidad/">{t.pie.priv}</a></li><li><button type="button" data-consent-open>{t.pie.cookies}</button></li></ul>
+</footer>
+<aside class="ck" data-consent hidden aria-label="Cookies"><p>{t.ck.p} <a href="/privacidad/#cookies">{t.ck.mas}</a></p><div><button type="button" data-consent-choice="denied">{t.ck.no}</button><button type="button" data-consent-choice="granted">{t.ck.si}</button></div></aside>

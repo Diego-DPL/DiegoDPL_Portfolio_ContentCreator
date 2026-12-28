@@ -1,0 +1,51 @@
+/* Identidad 2027. Del último sol al primero.
+   Los colores son los de un rollo que se acaba: negro, brasa, rojo, naranja, ámbar y luz. */
+:root{--noche:#0f0c0b;--brasa:#7d2411;--rojo:#c8381a;--naranja:#ec7a2e;--ambar:#f6b25f;--alba:#fbdcb9;--crema:#fff1de;--sub:#ffd27a;--ventanilla:clamp(6px,.8vw,12px)}
+.luz-noche{--fondo:var(--noche);--tinta:var(--crema);--enlace:var(--ambar);--btn:var(--ambar);--btnt:var(--noche);--btnh:var(--crema)}
+.luz-alba{--fondo:#fdead3;--tinta:#1c0f0a;--enlace:#93270f;--btn:#1c0f0a;--btnt:var(--crema);--btnh:var(--brasa)}
+.luz-noche,.luz-alba{--lin:color-mix(in srgb,var(--tinta) 30%,transparent);color:var(--tinta)}
+body.luz-noche{background:var(--noche)}
+body.luz-alba{background:linear-gradient(var(--ambar),var(--alba) 34rem,var(--fondo) 80rem) var(--fondo)}
+.btn,.btn--papel{background:var(--btn);color:var(--btnt)}.btn:hover,.btn--papel:hover{background:var(--btnh);color:var(--btnt)}.luz-alba .btn:hover{color:var(--crema)}
+
+/* Grano vivo sobre los campos de color y las letras. Las imágenes van por encima: ya traen el suyo. */
+body::after{content:'';position:fixed;inset:-120px;z-index:1;pointer-events:none;background:url(/media/grano.png) 0 0/200px;animation:grano .9s steps(1) infinite;will-change:transform}
+@keyframes grano{0%{transform:translate(0)}14%{transform:translate(-62px,38px)}28%{transform:translate(41px,-77px)}42%{transform:translate(-88px,-24px)}57%{transform:translate(73px,66px)}71%{transform:translate(-31px,94px)}85%{transform:translate(97px,-45px)}}
+.dia,.prisa__m,.tj__m,.nt img,.fila,.muro,.fi__cine,.fi__st,.yo__r,.alba,.nota>img{position:relative;z-index:2}.ck{z-index:30}
+
+/* Halo rojo en las letras grandes, como el de la luz al rebotar en la película */
+.luz-noche :is(h1,h2),.dia h1{text-shadow:0 0 .22em #ff5a1f59}.luz-alba :is(h1,h2){text-shadow:none}
+/* Esquinas de ventanilla de cámara */
+.tj__m,.nt img,.fila button,.muro button,.fila img,.muro img{border-radius:var(--ventanilla)}.dia__tira span{border-radius:3px}
+
+.es-inicio .cab{color:var(--crema)}.es-inicio .cab.solida{background:var(--noche);color:var(--crema)}
+.cab__nav [aria-current]{text-decoration-color:var(--enlace)}
+.dia,.fi__cine,.cine,.mandos,.lupa,.pie{background:var(--noche)}.tj__p{background:var(--noche);color:var(--crema)}.tj__p svg{fill:var(--ambar)}.tj__m:hover .tj__p{background:var(--ambar);color:var(--noche)}.tj__m:hover .tj__p svg{fill:currentColor}
+.fi__play{background:var(--ambar);color:var(--noche)}.fi__play:hover{background:var(--crema)}
+.mandos__barra i{background:var(--ambar)}.pie{color:var(--crema)}
+
+.prisa{background:radial-gradient(ellipse 60% 75% at 0 100%,var(--brasa),transparent) var(--noche);color:var(--tinta)}
+.serie{padding:0;background:linear-gradient(var(--noche) 45%,var(--brasa) 92%)}
+.ocaso{position:relative;min-height:min(100svh,75vw);display:flex;background:var(--noche);overflow:hidden}
+.ocaso>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 100%;z-index:2}
+.ocaso::after{content:'';position:absolute;inset:0;z-index:2;background:linear-gradient(#0f0c0b80,#0f0c0b00 45%,#0f0c0b00 66%,var(--noche))}
+.ocaso .serie__txt{position:relative;z-index:3;display:flex;flex-direction:column;justify-content:space-between;gap:38vh;margin:0;padding:clamp(56px,7vw,110px) var(--m) clamp(24px,3vw,48px);width:100%}
+.ocaso h2,.ocaso h1{font-size:clamp(4.5rem,15vw,15rem);line-height:.88}
+.ocaso--pg .serie__txt{padding-top:clamp(96px,10vw,150px)}
+.serie__txt>div{max-width:36rem}.serie__eps{padding:clamp(28px,4vw,64px) var(--m) clamp(40px,5vw,80px)}
+.velo img{width:100%;height:clamp(180px,34vw,520px);object-fit:cover}
+.mm,.mm h2{background:none;color:var(--tinta)}.mm{background:var(--noche)}
+.fd{background:var(--noche)}.yo{background:var(--noche);border:0}.yo__r img{aspect-ratio:1024/1309;object-position:60% 60%}
+.alba img{width:100%;aspect-ratio:1080/895;object-fit:cover}
+.enc.luz-alba{background:linear-gradient(var(--alba),var(--fondo) 50%,var(--alba))}
+.con.luz-alba{background:linear-gradient(var(--alba),var(--ambar) 45%,var(--naranja));--enlace:var(--tinta);border:0}
+.luz-alba>.enc.luz-alba,main>.enc.luz-alba:nth-child(n){border:0}
+.con .btn:hover{background:var(--brasa);color:var(--crema)}.con [aria-invalid=true]{border-bottom-color:#8e1a08!important}.con__tipos :checked+span{color:var(--crema)}
+.cierre.luz-alba{background:linear-gradient(100deg,var(--alba),var(--ambar) 60%,var(--naranja));--enlace:var(--tinta);border:0}
+.proc.luz-noche{background:radial-gradient(ellipse 70% 90% at 100% 100%,var(--brasa),transparent) var(--noche)}
+.eps{padding-top:clamp(40px,5vw,80px)}
+.bor{background:var(--ambar);color:var(--noche)}
+.enc__cert{display:grid;grid-template-columns:3fr 9fr;gap:20px var(--m);margin-top:clamp(40px,5vw,72px);border-top:1px solid var(--lin);padding-top:24px}.enc__cert dl{display:grid;grid-template-columns:1fr 1fr;gap:20px var(--m)}.enc__cert dt{font-weight:600}.enc__cert dd{max-width:30em}.enc__cert a{color:var(--enlace)}
+@media(max-width:800px){.enc__cert,.enc__cert dl{grid-template-columns:minmax(0,1fr)}.cab__nav{background:linear-gradient(var(--noche),var(--brasa));color:var(--crema)}.cab.abierta{color:var(--crema)!important}.abierta .cab__menu{background:var(--ambar);color:var(--noche)}
+  .ocaso{min-height:88svh}.ocaso>img{object-position:47% 100%;height:78%}.ocaso::after{background:linear-gradient(#0f0c0b80,#0f0c0b00 40%,#0f0c0b00 52%,var(--noche) 74%)}.ocaso .serie__txt{gap:44svh}.ocaso h2,.ocaso h1{font-size:clamp(4rem,23vw,6.5rem)}.serie__txt>div{max-width:none}.velo img{height:220px}.velo img{object-position:60% 50%}}
+@media(prefers-reduced-motion:reduce){body::after{animation:none}}

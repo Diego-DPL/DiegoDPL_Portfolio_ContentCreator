@@ -1,0 +1,19 @@
+---
+import Base from '../layouts/Base.astro';
+import Encargos from './Encargos.astro';
+import Tarjeta from './Tarjeta.astro';
+import { piezas, type Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+const { lang } = Astro.props as { lang: Lang }; const t = textos[lang], k = t.kit;
+const ld = { '@type': 'FAQPage', mainEntity: k.f.map(([q, a]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: a } })) };
+---
+<Base titulo={`${k.h} | Diego DPL`} desc={k.desc} lang={lang} otra={rutas[lang === 'es' ? 'en' : 'es'].kit} luz="alba" ld={[ld]}>
+  <section class="pg"><h1>{k.h}</h1><p class="pg__i">{k.intro}</p><p class="acc"><a class="btn" href={`${rutas[lang].inicio}#contacto`}>{t.enc.hablar}</a><a href="mailto:info@diegodpl.com">info@diegodpl.com</a></p></section>
+  <section class="otras otras--3"><h2>{t.mm.h}</h2><div class="mm__fila">{piezas.filter((x) => !x.serie).map((x) => <Tarjeta p={x} lang={lang} sizes="(max-width: 800px) 60vw, 40vw" />)}</div></section>
+  <Encargos lang={lang} kit />
+  <section class="proc luz-noche"><h2>{t.proc.h}</h2><ol>{t.proc.pasos.map(([a, b]) => <li><h3>{a}</h3><p>{b}</p></li>)}</ol></section>
+  <section class="tabla"><h2>{k.serv}</h2><dl>{k.s.map(([a, b]) => <div><dt>{a}</dt><dd>{b}</dd></div>)}</dl></section>
+  <section class="tabla"><h2>{k.faq}</h2><div>{k.f.map(([q, a]) => <details><summary>{q}</summary><p>{a}</p></details>)}</div></section>
+  <section class="cierre luz-alba"><h2>{t.ficha.cierre}</h2><p class="acc"><a class="btn" href={`${rutas[lang].inicio}#contacto`}>{t.nav.contacto}</a></p></section>
+</Base>

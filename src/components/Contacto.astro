@@ -1,0 +1,20 @@
+---
+import type { Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+const { lang } = Astro.props as { lang: Lang }; const c = textos[lang].con;
+---
+<section class="con luz-alba" id="contacto">
+  <div class="con__cab"><h2>{c.h}</h2><p>{c.p}</p><p>{c.directo} <a href="mailto:info@diegodpl.com">info@diegodpl.com</a></p></div>
+  <form data-form action="https://api.web3forms.com/submit" method="POST" novalidate data-ok={c.ok} data-mal={c.mal} data-falta={c.falta} data-enviando={c.enviando}>
+    <input type="hidden" name="access_key" value="82fb7c82-0dc4-4e1b-bf2d-d5aa977b552c" /><input type="hidden" name="from_name" value="Web diegodpl.com" /><input type="hidden" name="subject" value="Consulta desde diegodpl.com" />
+    <input type="checkbox" name="botcheck" class="oculto" tabindex="-1" autocomplete="off" aria-hidden="true" />
+    <label for="f-name">{c.nombre}<input id="f-name" name="name" required autocomplete="name" /></label>
+    <label for="f-email">{c.email}<input id="f-email" name="email" type="email" required autocomplete="email" /></label>
+    <label for="f-message" class="con__ancho">{c.idea}<textarea id="f-message" name="message" rows="4" required placeholder={c.ideaPh}></textarea></label>
+    <fieldset><legend>{c.que}</legend><div class="con__tipos">{c.tipos.map((x, i) => <label><input type="radio" name="tipo" value={x} id={`tipo-${i}`} /><span>{x}</span></label>)}</div></fieldset>
+    <label for="f-company">{c.marca}<input id="f-company" name="company" autocomplete="organization" /></label>
+    <label for="f-budget">{c.pres}<select id="f-budget" name="budget">{c.precios.map((x) => <option>{x}</option>)}</select></label>
+    <div class="con__ancho con__fin"><button class="btn" type="submit">{c.enviar}</button><p>{c.priv} <a href="/privacidad/">{c.privL}</a></p></div>
+    <p class="con__ancho con__est" role="status" aria-live="polite" data-estado></p>
+  </form>
+</section>

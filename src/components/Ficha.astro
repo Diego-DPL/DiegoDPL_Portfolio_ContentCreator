@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from './Img.astro';
+import Mandos from './Mandos.astro';
+import Tarjeta from './Tarjeta.astro';
+import Nota from './Nota.astro';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { piezas, mmss, type Lang, type Pieza } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+import { notaDe } from '../data/diario';
+const { p, lang } = Astro.props as { p: Pieza; lang: Lang }; const t = textos[lang], f = t.ficha, r = rutas[lang];
+const mapa = import.meta.glob<{ default: ImageMetadata }>('../assets/piezas/*.webp', { eager: true });
+const portada = await getImage({ src: mapa[`../assets/piezas/${p.id}.webp`].default, format: 'jpg', width: 1200 });
+const nombre = p.serie ? `${p.titulo[lang]}. ${p.sub[lang]}` : `${p.titulo[lang]}, ${p.cliente[lang]}`;
+const serie = piezas.filter((x) => x.serie).sort((a, b) => a.serie! - b.serie!), ant = p.serie && serie.find((x) => x.serie === p.serie! - 1), sig = p.serie && serie.find((x) => x.serie === p.serie! + 1);
+const nota = p.serie ? await notaDe(p.id) : undefined;
+const ld = { '@type': 'VideoObject', name: nombre, description: p.frase[lang], thumbnailUrl: new URL(portada.src, Astro.site).href, contentUrl: `https://diegodpl.com/video/${p.id}.mp4`, uploadDate: `${p.fecha}T12:00:00+01:00`, duration: `PT${Math.round(p.seg)}S`, ...(p.dice && { transcript: p.dice.join(' ') }), creator: { '@id': 'https://diegodpl.com/#diego' } };
+---
+<Base titulo={`${nombre} | Diego DPL`} desc={p.frase[lang]} lang={lang} otra={rutas[lang === 'es' ? 'en' : 'es'].pieza(p.id)} og={portada.src} clase="es-ficha" aqui="pelis" ld={[ld]}>
+  <article class={`fi${p.vertical ? ' fi--v' : ''}`}>
+    <div class="fi__cine" data-player>
+      <video src={`/video/${p.id}.mp4`} poster={portada.src} playsinline preload="metadata">{p.subs && <track kind="subtitles" srclang="en" label="English" src={`/subs/${p.id}.en.vtt`} />}</video>
+      <button class="fi__play" type="button" data-grande aria-label={`${t.p.ver}: ${p.titulo[lang]}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z" /></svg></button>
+      <Mandos lang={lang} id={p.id} />
+    </div>
+    <header class="fi__cab"><h1>{p.narra ? p.narra[lang] : p.titulo[lang]}</h1><p>{p.narra ? `${p.titulo[lang]}, ${p.cliente[lang]}` : p.sub[lang]}</p></header>
+    <div class="fi__txt">
+      <div>{p.bloques.map((b) => <section><h2>{b.t[lang]}</h2>{b.p[lang].map((x) => <p>{x}</p>)}</section>)}</div>
+      <dl><dt>{f.cliente}</dt><dd>{p.cliente[lang]}</dd><dt>{f.tipo}</dt><dd>{p.tipo[lang]}</dd><dt>{f.formato}</dt><dd>{p.formato[lang]}, {mmss(p.seg)}</dd><dt>{f.hice}</dt><dd>{p.hice[lang].join(', ')}</dd></dl>
+    </div>
+    <div class="fi__st">{p.stills[lang].map((a, i) => <Img n={`piezas/${p.id}-${i + 1}`} alt={a} sizes="(max-width: 800px) 100vw, 33vw" />)}</div>
+    {p.dice && <details class="fi__dice"><summary>{f.dice}</summary><div lang="es">{p.dice.map((x) => <p>{x}</p>)}</div></details>}
+  </article>
+  {p.serie ? (
+    <nav class="sn" aria-label={t.serie.h}>
+      <div class="sn__e">{(sig || ant) && <><h2>{sig ? t.serie.sig : t.serie.ant}</h2><a href={r.pieza((sig || ant as Pieza).id)} class="nt"><Img n={`piezas/${(sig || ant as Pieza).id}`} alt="" sizes="(max-width: 800px) 100vw, 45vw" /><h3>{(sig || ant as Pieza).titulo[lang]}</h3></a></>}<p><a href={r.serie}>{t.serie.volver}</a></p></div>
+      {nota && <div class="sn__e"><h2>{t.serie.nota}</h2><Nota n={nota} /></div>}
+    </nav>
+  ) : (
+    <><section class="otras"><h2>{f.otra}</h2><div>{piezas.filter((x) => !x.serie && x.id !== p.id).map((x) => <Tarjeta p={x} lang={lang} sizes="(max-width: 800px) 50vw, 30vw" />)}</div></section>
+    <section class="cierre luz-alba"><h2>{f.cierre}</h2><p class="acc"><a class="btn" href={`${r.inicio}#contacto`}>{t.nav.contacto}</a><a href={r.kit}>{t.enc.kit}</a></p></section></>
+  )}
+</Base>

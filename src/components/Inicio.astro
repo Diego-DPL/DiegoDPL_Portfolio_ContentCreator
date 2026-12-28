@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import Portada from './Portada.astro';
+import Tarjeta from './Tarjeta.astro';
+import Galeria from './Galeria.astro';
+import Nota from './Nota.astro';
+import Encargos from './Encargos.astro';
+import Contacto from './Contacto.astro';
+import Img from './Img.astro';
+import { pieza, mmss, type Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+import { notas, notaDe } from '../data/diario';
+const { lang } = Astro.props as { lang: Lang }; const t = textos[lang], r = rutas[lang], pr = pieza('mi-camino-02');
+const nota = (await notaDe('mi-camino-02')) ?? (await notas())[0];
+---
+<Base titulo={t.meta.titulo} desc={t.meta.desc} lang={lang} otra={rutas[lang === 'es' ? 'en' : 'es'].inicio} clase="es-inicio">
+  <Fragment slot="head"><link rel="preload" as="image" href="/reel/poster-h.jpg" media="(min-aspect-ratio: 1/1)" /><link rel="preload" as="image" href="/reel/poster-v.jpg" media="(max-aspect-ratio: 1/1)" /></Fragment>
+  <Portada lang={lang} />
+  <section class="prisa luz-noche" id="peliculas"><span id="trabajo"></span><span id="work"></span>
+    <div class="prisa__txt"><h2>{pr.titulo[lang]}</h2><p class="prisa__sub">{pr.sub[lang]}</p><p>{pr.frase[lang]}</p>
+      <p class="acc"><button class="btn" type="button" data-ver={pr.id}>{t.p.ver} <span>{mmss(pr.seg)}</span></button><a href={r.pieza(pr.id)}>{t.p.ficha}</a></p></div>
+    <button class="prisa__m" type="button" data-ver={pr.id} tabindex="-1" aria-hidden="true"><Img n={`piezas/${pr.id}`} alt="" sizes="(max-width: 800px) 100vw, 66vw" /><video muted loop playsinline preload="none" data-bucle={`/video/${pr.id}-loop.mp4`} tabindex="-1"></video></button>
+  </section>
+  <section class="serie luz-noche">
+    <div class="ocaso"><Img n="fotos/ocaso" alt={t.serie.alt} sizes="100vw" /><div class="serie__txt"><h2>{t.serie.h}</h2><div><p>{t.serie.intro}</p><p class="acc"><button class="btn" type="button" data-ver="mi-camino">{t.serie.empezar}</button><a href={r.serie}>{t.serie.ir}</a></p></div></div></div>
+    <div class="serie__eps">{['mi-camino', 'mi-camino-02'].map((id) => <Tarjeta p={pieza(id)} lang={lang} />)}</div>
+    <div class="velo" aria-hidden="true"><Img n="fotos/velo" sizes="100vw" /></div>
+  </section>
+  <section class="mm luz-noche" id="masmusculo">
+    <div class="mm__txt"><h2>{t.mm.h}</h2><p>{t.mm.p}</p></div>
+    <div class="mm__fila"><Tarjeta p={pieza('maltodextrina')} lang={lang} sizes="(max-width: 800px) 100vw, 57vw" bucle /><Tarjeta p={pieza('proteina')} lang={lang} sizes="(max-width: 800px) 50vw, 22vw" bucle /><Tarjeta p={pieza('geles')} lang={lang} sizes="(max-width: 800px) 50vw, 22vw" bucle /></div>
+    <p class="mm__kit"><a class="btn btn--papel" href={r.kit}>{t.mm.kit}</a></p>
+  </section>
+  <section class="fd luz-noche" id="fotografia"><span id="encuadres"></span>
+    <div class="fd__f"><h2>{t.fotos.h}</h2><Galeria lang={lang} solo={3} clase="fila" /><p><a href={r.fotos}>{t.fotos.todas}</a></p></div>
+    <div class="fd__d"><h2>{t.fotos.nota}</h2><Nota n={nota} /><p><a href={r.diario}>{t.fotos.leer}</a></p></div>
+  </section>
+  <section class="yo luz-noche" id="sobre-mi"><span id="who"></span>
+    <div class="yo__r"><Img n="fotos/super8" alt={t.yo.alt} sizes="(max-width: 800px) 100vw, 40vw" /></div>
+    <div class="yo__t"><h2>{t.yo.h}</h2>{t.yo.p.map((x) => <p>{x}</p>)}</div>
+  </section>
+  <div class="alba"><Img n="fotos/alba" alt={t.yo.alba} sizes="100vw" /></div>
+  <span id="services"></span><Encargos lang={lang} />
+  <span id="contact"></span><Contacto lang={lang} />
+</Base>

@@ -1,0 +1,13 @@
+---
+import type { Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+const { lang, kit = false } = Astro.props as { lang: Lang; kit?: boolean }; const t = textos[lang], c = `${kit ? rutas[lang].inicio : ''}#contacto`;
+---
+<section class="enc luz-alba" id="encargos">
+  <h2>{t.enc.h}</h2>
+  <div class="enc__modos">{t.enc.modos.map(([a, b]) => <div><h3>{a}</h3><p>{b}</p></div>)}</div>
+  <ul class="enc__tipos">{t.enc.items.map((e, i) => <li><h3>{e.t}</h3><p>{e.d}</p><a href={c} data-tipo={i} aria-label={`${t.enc.hablar}: ${e.t}`}>{t.enc.hablar}</a></li>)}</ul>
+  <div class="enc__cert" id="formacion"><h3>{t.cert.h}</h3><dl>{t.cert.l.map(([a, b, u, v]) => <div><dt>{a}</dt><dd>{b}{u && <> <a href={u}>{v}</a></>}</dd></div>)}</dl></div>
+  {!kit && <p class="enc__kit"><a href={rutas[lang].kit}>{t.enc.kit}</a></p>}
+</section>

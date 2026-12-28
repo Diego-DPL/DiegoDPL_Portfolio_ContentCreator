@@ -1,312 +1,47 @@
 ---
-import '~/styles/global.css';
-import { site, socials, certification } from '~/data/site';
-import Nav from '~/components/Nav.astro';
-import Footer from '~/components/Footer.astro';
-import Journey from '~/components/Journey.astro';
-import Consent from '~/components/Consent.astro';
-
-interface Props {
-  title?: string;
-  description?: string;
-  /** Oculta el preloader en páginas interiores */
-  preload?: boolean;
-  /** Datos estructurados extra de esta página (Article, migas, etc.) */
-  schema?: Record<string, unknown>[];
-  /** Imagen al compartir. Ruta en /public o imagen importada. */
-  image?: string | { src: string };
-  /** Idioma de la página */
-  lang?: 'es' | 'en';
-  /** Versiones en otros idiomas de ESTA página, para hreflang */
-  alternates?: { hreflang: string; href: string }[];
-}
-
-const {
-  title,
-  description = site.description,
-  preload = true,
-  schema = [],
-  image = '/og.jpg',
-  lang = 'es',
-  alternates = [],
-} = Astro.props;
-
-const fullTitle = title ? `${title} — ${site.name}` : site.homeTitle;
-const canonical = new URL(Astro.url.pathname, Astro.site ?? site.url).href;
-const ogImage = new URL(typeof image === 'string' ? image : image.src, Astro.site ?? site.url).href;
-
-/**
- * Un solo grafo para toda la página: quién soy, qué es este sitio y lo que
- * cada página añada por su cuenta (un artículo, unas migas de pan…).
- */
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${site.url}/#diego`,
-      name: site.name,
-      url: site.url,
-      email: `mailto:${site.email}`,
-      jobTitle: site.role,
-      description: site.description,
-      address: { '@type': 'PostalAddress', addressLocality: 'Murcia', addressCountry: 'ES' },
-      knowsLanguage: [...site.languages],
-      knowsAbout: [
-        'Creación de contenido para marcas',
-        'Running y trail running',
-        'Fotografía documental',
-        'Producción y edición de vídeo',
-        'Normativa publicitaria para influencers',
-      ],
-      sameAs: socials.map((s) => s.href),
-      hasCredential: {
-        '@type': 'EducationalOccupationalCredential',
-        name: certification.name,
-        credentialCategory: 'certificate',
-        recognizedBy: {
-          '@type': 'Organization',
-          name: certification.issuerFull,
-          url: certification.issuerUrl,
-        },
-        dateCreated: certification.issued,
-        expires: certification.expires,
-        url: `${site.url}${certification.file}`,
-      },
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${site.url}/#web`,
-      url: site.url,
-      name: site.name,
-      inLanguage: lang === 'en' ? 'en-GB' : 'es-ES',
-      publisher: { '@id': `${site.url}/#diego` },
-    },
-    ...schema,
-  ],
-};
+import '@fontsource/instrument-serif/400.css';
+import '@fontsource-variable/inter-tight';
+import serif from '@fontsource/instrument-serif/files/instrument-serif-latin-400-normal.woff2?url';
+import '../styles/global.css';
+import '../styles/pelicula.css';
+import { textos } from '../data/textos';
+import { redes, VISTA } from '../data/rutas';
+import type { Lang } from '../data/piezas';
+import Cabecera from '../components/Cabecera.astro';
+import Pie from '../components/Pie.astro';
+import Reproductor from '../components/Reproductor.astro';
+interface Props { titulo: string; desc: string; lang?: Lang; otra?: string; og?: string; clase?: string; luz?: 'noche' | 'alba'; aqui?: string; ld?: object[]; noindex?: boolean }
+const { titulo, desc, lang = 'es', otra, og = '/og.jpg', clase = '', luz = 'noche', aqui = '', ld = [], noindex } = Astro.props;
+const web = 'https://diegodpl.com', t = textos[lang];
+const ruta = Astro.url.pathname.replace(/\/?$/, '/'), url = web + ruta;
+const [rEs, rEn] = lang === 'es' ? [ruta, otra] : [otra, ruta];
+const datos = { '@context': 'https://schema.org', '@graph': [
+  { '@type': 'Person', '@id': `${web}/#diego`, name: 'Diego DPL', url: web, email: 'mailto:info@diegodpl.com', jobTitle: lang === 'es' ? 'Director y creador audiovisual' : 'Director and filmmaker', description: t.meta.desc, address: { '@type': 'PostalAddress', addressLocality: 'Murcia', addressCountry: 'ES' }, sameAs: Object.values(redes).filter(Boolean) },
+  { '@type': 'WebSite', '@id': `${web}/#web`, url: web, name: 'Diego DPL', publisher: { '@id': `${web}/#diego` } }, ...ld ] };
 ---
-
 <!doctype html>
-<html lang={lang} class:list={[preload && 'is-loading']} data-ga={import.meta.env.PUBLIC_GA_ID || undefined}>
+<html lang={lang} data-ga="G-QMW0NJF4N3">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{fullTitle}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content={site.name} />
-    <meta property="og:title" content={fullTitle} />
-    <meta property="og:description" content={description} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:locale" content={lang === 'en' ? 'en_GB' : 'es_ES'} />
-    {
-      alternates.map((a) => (
-        <link rel="alternate" hreflang={a.hreflang} href={a.href} />
-      ))
-    }
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:image" content={ogImage} />
-
-    {
-      site.googleVerification && (
-        <meta name="google-site-verification" content={site.googleVerification} />
-      )
-    }
-
-    <meta name="theme-color" content="#0B0907" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="sitemap" href="/sitemap-index.xml" />
-    <link
-      rel="alternate"
-      type="application/rss+xml"
-      title={`Diario — ${site.name}`}
-      href="/rss.xml"
-    />
-
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-
-    {/* Sin JavaScript la web se lee entera: nada de quedarse tras el preloader */}
-    <noscript>
-      <style>
-        #preloader, #sandstorm { display: none !important; }
-        html.is-loading { overflow: auto !important; }
-      </style>
-    </noscript>
-
-    {/*
-      Llegada desde otra página del sitio: la ráfaga de arena ya la cubre.
-      Tiene que decidirse aquí, antes de pintar nada, o se vería un destello
-      de la página nueva antes de que la arena la tape.
-    */}
-    <script is:inline>
-      try {
-        if (sessionStorage.getItem('dpl-storm')) {
-          sessionStorage.removeItem('dpl-storm');
-          if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
-            document.documentElement.classList.add('is-arriving');
-          }
-        }
-      } catch (e) {}
-    </script>
-
-    {/* Seguro de última instancia por si el bundle nunca llega a ejecutarse */}
-    <script is:inline>
-      setTimeout(function () {
-        var root = document.documentElement;
-        root.classList.remove('is-arriving');
-        var el = document.getElementById('preloader');
-        if (el && !el.classList.contains('is-done')) {
-          el.classList.add('is-done');
-          root.classList.remove('is-loading');
-        }
-      }, 6000);
-    </script>
+    <meta charset="utf-8" /><meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titulo}</title><meta name="description" content={desc} />
+    {noindex || VISTA ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={url} />}
+    {otra && !noindex && <><link rel="alternate" hreflang="es" href={web + rEs} /><link rel="alternate" hreflang="en" href={web + rEn} /><link rel="alternate" hreflang="x-default" href={web + rEs} /></>}
+    {import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION && <meta name="google-site-verification" content={import.meta.env.PUBLIC_GOOGLE_SITE_VERIFICATION} />}
+    <meta property="og:type" content="website" /><meta property="og:site_name" content="Diego DPL" /><meta property="og:title" content={titulo} /><meta property="og:description" content={desc} />
+    <meta property="og:url" content={url} /><meta property="og:image" content={new URL(og, web).href} /><meta property="og:locale" content={lang === 'es' ? 'es_ES' : 'en_GB'} /><meta name="twitter:card" content="summary_large_image" />
+    <meta name="theme-color" content={luz === 'alba' ? '#f9c98f' : '#0f0c0b'} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" /><link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="alternate" type="application/rss+xml" title="Diario de Diego DPL" href="/rss.xml" />
+    <link rel="preload" href={serif} as="font" type="font/woff2" crossorigin />
+    <slot name="head" />
+    <script type="application/ld+json" set:html={JSON.stringify(datos)} />
   </head>
-
-  <body>
-    {
-      preload && (
-        <div id="preloader">
-          {/*
-            Amanece a las seis: la hora del manifiesto. Mientras carga, el
-            horizonte se dibuja, el sol sale y el reloj llega a las 06:00.
-            main.ts escribe el avance en --p (0 → 1).
-          */}
-          <div class="pl">
-            <p class="kicker pl__word">Diego DPL</p>
-            <div class="pl__scene" aria-hidden="true">
-              <span class="pl__glow"></span>
-              <span class="pl__sun"></span>
-              <span class="pl__line"></span>
-            </div>
-            <p class="pl__time display" data-preload-num>05:30</p>
-            <p class="kicker pl__hint">{lang === 'en' ? 'Every road starts alone' : 'El camino empieza solo'}</p>
-          </div>
-        </div>
-      )
-    }
-
-    <div id="sandstorm" aria-hidden="true">
-      <span class="storm__grain"></span>
-      <p class="storm__label display" data-storm-label></p>
-    </div>
-
-    <div class="vignette" aria-hidden="true"></div>
-    <canvas id="dust-canvas" aria-hidden="true"></canvas>
-    <div class="grain" aria-hidden="true"></div>
-
-    <div class="cursor" aria-hidden="true">
-      <div class="cursor__ring"></div>
-      <div class="cursor__dot"></div>
-    </div>
-
-    <a href="#main" class="skip">Saltar al contenido</a>
-
-    <Nav lang={lang} />
-
-    <main id="main">
-      <slot />
-    </main>
-
-    <Footer lang={lang} />
-
-    <Journey lang={lang} />
-    <Consent lang={lang} />
-
-    <script>
-      import '~/scripts/main';
-    </script>
-
-    <style is:global>
-      .skip {
-        position: absolute;
-        top: 0.75rem;
-        left: 0.75rem;
-        z-index: 200;
-        padding: 0.75rem 1.25rem;
-        border-radius: 999px;
-        background: var(--color-sand-50);
-        color: var(--color-ink-900);
-        font-family: var(--font-mono);
-        font-size: 0.7rem;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        transform: translateY(-160%);
-        transition: transform 0.4s var(--ease-dust);
-      }
-      .skip:focus-visible { transform: none; }
-
-      /* — Preloader: amanecer — */
-      #preloader {
-        --p: 0;
-        background:
-          radial-gradient(60% 45% at 50% 58%, rgb(201 138 69 / calc(var(--p) * 0.22)), transparent 70%),
-          var(--color-ink-900);
-      }
-      .pl {
-        display: grid;
-        justify-items: center;
-        gap: 1.1rem;
-        text-align: center;
-      }
-      .pl__word,
-      .pl__hint,
-      .pl__time { margin: 0; }
-      .pl__hint { color: var(--color-sand-400); }
-
-      .pl__scene {
-        position: relative;
-        width: min(72vw, 30rem);
-        height: 6.5rem;
-        /* el sol sale de detrás de la línea: lo de abajo no se ve */
-        overflow: hidden;
-      }
-      .pl__line {
-        position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, var(--color-sand-300) 20%, var(--color-sand-300) 80%, transparent);
-        /* la línea se dibuja en el primer tercio del avance */
-        transform: scaleX(min(1, calc(var(--p) * 3)));
-      }
-      .pl__sun {
-        position: absolute;
-        left: 50%;
-        bottom: 0;
-        width: 4.5rem;
-        height: 4.5rem;
-        margin-left: -2.25rem;
-        border-radius: 50%;
-        background: radial-gradient(circle at 50% 45%, #FFF1D6, #FFD08E 55%, #F3A05A);
-        /* asoma cuando ya hay horizonte y acaba con medio disco fuera */
-        transform: translateY(calc(100% - max(0, var(--p) - 0.25) * 90%));
-      }
-      .pl__glow {
-        position: absolute;
-        left: 50%;
-        bottom: -5rem;
-        width: 22rem;
-        height: 10rem;
-        margin-left: -11rem;
-        border-radius: 50%;
-        background: radial-gradient(closest-side, rgb(242 154 82 / 0.55), transparent);
-        opacity: var(--p);
-      }
-      .pl__time {
-        font-size: clamp(3rem, 9vw, 6.5rem);
-        line-height: 1;
-        color: var(--color-sand-100);
-        font-variant-numeric: tabular-nums;
-      }
-    </style>
+  <body class={`${clase} luz-${luz}`}>
+    <a class="saltar" href="#main">{t.nav.saltar}</a>
+    <Cabecera lang={lang} otra={otra} aqui={aqui} />
+    <main id="main"><slot /></main>
+    <Pie lang={lang} />
+    <Reproductor lang={lang} />
+    <script>import '../scripts/web.js';</script>
   </body>
 </html>

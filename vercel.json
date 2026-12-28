@@ -2,6 +2,15 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "headers": [
     {
+      "source": "/(reel|media|subs)/(.*)",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "public, max-age=604800"
+        }
+      ]
+    },
+    {
       "source": "/video/(.*)",
       "headers": [
         {
@@ -53,6 +62,16 @@
       "source": "/about-me",
       "destination": "/#sobre-mi",
       "permanent": true
+    },
+    {
+      "source": "/media-kit/pdf",
+      "destination": "/media-kit/",
+      "permanent": false
+    },
+    {
+      "source": "/media-kit-diego-dpl.pdf",
+      "destination": "/media-kit/",
+      "permanent": false
     }
   ]
 }

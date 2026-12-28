@@ -1,0 +1,135 @@
+{
+ "fps": 25,
+ "planos": [
+  {
+   "id": "persiana",
+   "pieza": "mi-camino",
+   "n": 48
+  },
+  {
+   "id": "bano",
+   "pieza": "mi-camino",
+   "n": 45
+  },
+  {
+   "id": "coche",
+   "pieza": "mi-camino",
+   "n": 45
+  },
+  {
+   "id": "tapon",
+   "pieza": "maltodextrina",
+   "n": 42
+  },
+  {
+   "id": "bascula",
+   "pieza": "maltodextrina",
+   "n": 30
+  },
+  {
+   "id": "bidon",
+   "pieza": "maltodextrina",
+   "n": 34
+  },
+  {
+   "id": "cinturon",
+   "pieza": "geles",
+   "n": 40
+  },
+  {
+   "id": "semaforo",
+   "pieza": "geles",
+   "n": 32
+  },
+  {
+   "id": "cruce",
+   "pieza": "geles",
+   "n": 30
+  },
+  {
+   "id": "arco",
+   "pieza": "geles",
+   "n": 50
+  },
+  {
+   "id": "puente",
+   "pieza": "geles",
+   "n": 42
+  },
+  {
+   "id": "gel",
+   "pieza": "geles",
+   "n": 45
+  },
+  {
+   "id": "arbol",
+   "pieza": "mi-camino",
+   "n": 50
+  },
+  {
+   "id": "aliento",
+   "pieza": "mi-camino",
+   "n": 22
+  },
+  {
+   "id": "curva",
+   "pieza": "mi-camino-02",
+   "n": 50
+  },
+  {
+   "id": "recta",
+   "pieza": "mi-camino-02",
+   "n": 42
+  },
+  {
+   "id": "serie",
+   "pieza": "mi-camino-02",
+   "n": 42
+  },
+  {
+   "id": "suelo",
+   "pieza": "mi-camino-02",
+   "n": 42
+  },
+  {
+   "id": "lavadora",
+   "pieza": "proteina",
+   "n": 40
+  },
+  {
+   "id": "batido",
+   "pieza": "proteina",
+   "n": 42
+  },
+  {
+   "id": "tambor",
+   "pieza": "proteina",
+   "n": 35
+  },
+  {
+   "id": "mesa",
+   "pieza": "mi-camino-02",
+   "n": 35
+  },
+  {
+   "id": "retrovisor",
+   "pieza": "mi-camino-02",
+   "n": 40
+  },
+  {
+   "id": "monte",
+   "pieza": "mi-camino-02",
+   "n": 55
+  },
+  {
+   "id": "hierba",
+   "pieza": "mi-camino-02",
+   "n": 35
+  },
+  {
+   "id": "sol",
+   "pieza": "mi-camino-02",
+   "n": 65
+  }
+ ]
+}

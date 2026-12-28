@@ -1,0 +1,17 @@
+---
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+import type { Lang } from '../data/piezas';
+const { lang, otra, aqui } = Astro.props as { lang: Lang; otra?: string; aqui: string };
+const n = textos[lang].nav, r = rutas[lang], ol = lang === 'es' ? 'en' : 'es';
+const enlaces = [['pelis', `${r.inicio}#peliculas`, n.pelis], ['fotos', r.fotos, n.fotos], ['diario', r.diario, n.diario], ['yo', `${r.inicio}#sobre-mi`, n.yo], ['contacto', `${r.inicio}#contacto`, n.contacto]];
+---
+<header class="cab" data-cab>
+  <a class="cab__marca" href={r.inicio}>Diego DPL</a>
+  <nav class="cab__nav" id="nav" aria-label={n.menu}>
+    {enlaces.map(([k, u, t]) => <a href={u} aria-current={k === aqui ? 'page' : undefined}>{t}</a>)}
+    <a href={otra ?? rutas[ol].inicio} hreflang={ol} lang={ol} aria-label={n.otroL}>{n.otro}</a>
+  </nav>
+  <a class="cab__con" href={`${r.inicio}#contacto`}>{n.contacto}</a>
+  <button class="cab__menu" type="button" aria-expanded="false" aria-controls="nav" data-abrir={n.menu} data-cerrar={n.cerrar}>{n.menu}</button>
+</header>

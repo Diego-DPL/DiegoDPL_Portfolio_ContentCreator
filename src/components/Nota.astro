@@ -1,0 +1,7 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import Img from './Img.astro';
+const { n } = Astro.props as { n: CollectionEntry<'diario'> };
+---
+<a class="nt" href={`/diario/${n.id}/`} lang="es"><Img n={`fotos/${n.data.foto}`} alt={n.data.alt} sizes="(max-width: 800px) 100vw, 45vw" />
+  {n.data.borrador && <em class="bor">Borrador, pendiente de tu visto bueno</em>}<h3>{n.data.titulo}</h3><p>{n.data.resumen}</p></a>

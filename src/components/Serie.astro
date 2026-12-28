@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import Img from './Img.astro';
+import Tarjeta from './Tarjeta.astro';
+import Nota from './Nota.astro';
+import { piezas, type Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+import { notaDe } from '../data/diario';
+const { lang } = Astro.props as { lang: Lang }; const t = textos[lang].serie; const eps = piezas.filter((p) => p.serie).sort((a, b) => a.serie! - b.serie!); const nota = await notaDe('mi-camino-02');
+const ld = { '@type': 'CreativeWorkSeries', name: 'Mi camino', description: t.desc, creator: { '@id': 'https://diegodpl.com/#diego' }, hasPart: eps.map((p) => ({ '@type': 'VideoObject', name: p.titulo[lang], position: p.serie, url: `https://diegodpl.com${rutas[lang].pieza(p.id)}` })) };
+---
+<Base titulo="Mi camino | Diego DPL" desc={t.desc} lang={lang} otra={rutas[lang === 'es' ? 'en' : 'es'].serie} aqui="pelis" ld={[ld]}>
+  <section class="ocaso ocaso--pg"><Img n="fotos/ocaso" alt={t.alt} sizes="100vw" eager /><div class="serie__txt"><h1>{t.h}</h1><div><p>{t.intro}</p></div></div></section>
+  <ol class="eps">{eps.map((p) => <li><Tarjeta p={p} lang={lang} sizes="(max-width: 800px) 100vw, 66vw" /><p>{p.frase[lang]}</p></li>)}</ol>
+  {nota && <section class="sn"><div class="sn__e"><h2>{t.nota}</h2><Nota n={nota} /></div></section>}
+</Base>

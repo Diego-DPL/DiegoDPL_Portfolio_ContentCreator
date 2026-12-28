@@ -1,0 +1,9 @@
+---
+import { fotos, textos } from '../data/textos';
+import type { Lang } from '../data/piezas';
+import Img from './Img.astro';
+const { lang, solo, clase } = Astro.props as { lang: Lang; solo?: number; clase: string }; const t = textos[lang].fotos;
+const f = solo ? fotos.slice(0, solo) : fotos;
+---
+<div class={clase} data-galeria>{f.map(([n, a, b]) => <button type="button" data-foto aria-label={`${t.abrir}: ${lang === 'es' ? a : b}`}><Img n={`fotos/${n}`} alt={lang === 'es' ? a : b} sizes={solo ? '(max-width: 800px) 70vw, 30vw' : '(max-width: 800px) 50vw, 33vw'} /></button>)}</div>
+<dialog class="lupa" data-lupa aria-label={t.h}><img alt="" /><div><button type="button" data-paso="-1" aria-label={t.ant}>←</button><span></span><button type="button" data-paso="1" aria-label={t.sig}>→</button><button type="button" data-cerrar>{textos[lang].nav.cerrar}</button></div></dialog>

@@ -1,0 +1,27 @@
+---
+import dia from '../data/dia.json';
+import { pieza, type Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+const { lang } = Astro.props as { lang: Lang }; const t = textos[lang].hero, r = rutas[lang];
+const rotulo = (id: string) => { const z = pieza(id); return `${z.titulo[lang]} · ${z.serie ? `Mi camino 0${z.serie}` : z.cliente[lang]}`; };
+const datos = { fps: dia.fps, planos: dia.planos.map((p) => ({ n: p.n, s: rotulo(p.pieza), u: r.pieza(p.pieza) })) };
+---
+<section class="dia" data-dia={JSON.stringify(datos)} data-parar={t.parar} data-pausa={t.pausa} data-play={t.play}>
+  <div class="dia__img" data-lienzo>
+    <picture><source media="(max-aspect-ratio: 1/1)" srcset="/reel/poster-v.jpg" /><img src="/reel/poster-h.jpg" alt="" width="1296" height="864" fetchpriority="high" /></picture>
+    <video muted playsinline loop preload="none" aria-hidden="true" tabindex="-1"></video><canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="dia__txt">
+    <h1>Diego DPL</h1>
+    <p>{t.linea}<span class="dia__l3"> {t.linea3}</span></p>
+    <a class="btn btn--papel" href="#peliculas">{t.ver}</a>
+  </div>
+  <div class="dia__mesa">
+    <p class="dia__sub" data-sub><a href={datos.planos[0].u}>{datos.planos[0].s}</a></p>
+    <div class="dia__tira" data-tira role="slider" tabindex="0" aria-label={t.slider} aria-valuemin="1" aria-valuemax={dia.planos.length} aria-valuenow="1">
+      {dia.planos.map((p, i) => <span style={`flex-grow:${p.n};--x:${i % 6};--y:${Math.floor(i / 6)}`}></span>)}<i class="dia__aguja" data-aguja></i>
+    </div>
+    <div class="dia__pie"><span>{t.pista}</span><button type="button" data-pausar>{t.pausa}</button></div>
+  </div>
+</section>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Galeria from './Galeria.astro';
+import type { Lang } from '../data/piezas';
+import { textos } from '../data/textos';
+import { rutas } from '../data/rutas';
+const { lang } = Astro.props as { lang: Lang }; const t = textos[lang].fotos;
+---
+<Base titulo={`${t.h} | Diego DPL`} desc={t.desc} lang={lang} otra={rutas[lang === 'es' ? 'en' : 'es'].fotos} aqui="fotos"><section class="pg"><h1>{t.h}</h1></section><Galeria lang={lang} clase="muro" /></Base>

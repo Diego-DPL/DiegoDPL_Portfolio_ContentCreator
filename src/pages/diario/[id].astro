@@ -1,0 +1,15 @@
+---
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import Img from '../../components/Img.astro';
+import { notas } from '../../data/diario';
+import { pieza } from '../../data/piezas';
+export const getStaticPaths = async () => { const e = await notas(); return e.map((x, i) => ({ params: { id: x.id }, props: { x, sig: e[(i + 1) % e.length] } })); };
+const { x, sig } = Astro.props; const { Content } = await render(x); const d = x.data;
+const f = new Intl.DateTimeFormat('es-ES', { dateStyle: 'long', timeZone: 'UTC' }).format(d.fecha), p = d.pieza && pieza(d.pieza);
+---
+<Base titulo={`${d.titulo} | Diego DPL`} desc={d.resumen} aqui="diario" luz="alba" ld={[{ '@type': 'Article', headline: d.titulo, description: d.resumen, datePublished: d.fecha.toISOString().slice(0, 10), author: { '@id': 'https://diegodpl.com/#diego' } }]}>
+  <article class="nota"><header>{d.borrador && <em class="bor">Borrador, pendiente de tu visto bueno</em>}<h1>{d.titulo}</h1><p class="fecha">{f}, {d.lugar}</p></header>
+    <Img n={`fotos/${d.foto}`} alt={d.alt} sizes="(max-width: 800px) 100vw, 60vw" eager />
+    <div class="prosa"><Content />{p && <p class="acc"><a class="btn" href={`/trabajo/${p.id}/`}>Ver {p.titulo.es}</a></p>}<p class="nota__sig">Siguiente nota: <a href={`/diario/${sig.id}/`}>{sig.data.titulo}</a></p></div></article>
+</Base>
